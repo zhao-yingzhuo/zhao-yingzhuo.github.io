@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 6.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="EJdwSJxhW67liN5YZTmxFCA9mRU0UJt_B2-JNAGGU0Y">
+  <meta name="baidu-site-verification" content="codeva-hPTFkf6vHb">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"caijizhuo.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"mac"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="1. 同一个「大学出版社」，为什么要查两张表？ 把「这本书由北京大学出版社」里的「北京」换成「武汉」。用 DeepSeek-V3 分词器切开，两句话的最后一个 token 都是「大学出版社」。只看这个位置，模型能区分两家出版社吗？    末尾两个 token 主干词表 Engram 短语表     北京 &#x2F; 大学出版社 第 44892 行 第 114822 行   武汉 &#x2F; 大学出版社 第 44">
+<meta property="og:type" content="article">
+<meta property="og:title" content="跟着「北京大学出版社」看懂 Engram 的数据流">
+<meta property="og:url" content="https://caijizhuo.github.io/20261211145100_2984712135/index.html">
+<meta property="og:site_name" content="caijizhuo">
+<meta property="og:description" content="1. 同一个「大学出版社」，为什么要查两张表？ 把「这本书由北京大学出版社」里的「北京」换成「武汉」。用 DeepSeek-V3 分词器切开，两句话的最后一个 token 都是「大学出版社」。只看这个位置，模型能区分两家出版社吗？    末尾两个 token 主干词表 Engram 短语表     北京 &#x2F; 大学出版社 第 44892 行 第 114822 行   武汉 &#x2F; 大学出版社 第 44">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://caijizhuo.github.io/20261211145100_2984712135/engram-forward.svg">
+<meta property="og:image" content="https://caijizhuo.github.io/20261211145100_2984712135/engram-prefetch.svg">
+<meta property="article:published_time" content="2026-12-11T06:51:00.000Z">
+<meta property="article:modified_time" content="2026-12-14T09:04:12.482Z">
+<meta property="article:author" content="caijizhuo">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="推理优化">
+<meta property="article:tag" content="大模型">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://caijizhuo.github.io/20261211145100_2984712135/engram-forward.svg">
+
+<link rel="canonical" href="https://caijizhuo.github.io/20261211145100_2984712135/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>跟着「北京大学出版社」看懂 Engram 的数据流 | caijizhuo</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">caijizhuo</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-sitemap">
+
+    <a href="/sitemap.xml" rel="section"><i class="fa fa-sitemap fa-fw"></i>站点地图</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="reading-progress-bar"></div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://caijizhuo.github.io/20261211145100_2984712135/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/portrait.jpg">
+      <meta itemprop="name" content="caijizhuo">
+      <meta itemprop="description" content="Looks delicious">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="caijizhuo">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          跟着「北京大学出版社」看懂 Engram 的数据流
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-12-11 14:51:00" itemprop="dateCreated datePublished" datetime="2026-12-11T14:51:00+08:00">2026-12-11</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-14 17:04:12" itemprop="dateModified" datetime="2026-12-14T17:04:12+08:00">2026-12-14</time>
+              </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span><br>
+            <span class="post-meta-item" title="本文字数">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">本文字数：</span>
+              <span>3.8k</span>
+            </span>
+            <span class="post-meta-item" title="阅读时长">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>14 分钟</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <h2 id="1-同一个大学出版社为什么要查两张表"><a class="markdownIt-Anchor" href="#1-同一个大学出版社为什么要查两张表"></a> 1. 同一个「大学出版社」，为什么要查两张表？</h2>
+<p>把「这本书由<strong>北京</strong>大学出版社」里的「北京」换成「武汉」。用 DeepSeek-V3 分词器切开，两句话的最后一个 token 都是「大学出版社」。只看这个位置，模型能区分两家出版社吗？</p>
+<table>
+<thead>
+<tr>
+<th>末尾两个 token</th>
+<th style="text-align:right">主干词表</th>
+<th style="text-align:right">Engram 短语表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北京 / 大学出版社</td>
+<td style="text-align:right">第 44892 行</td>
+<td style="text-align:right">第 114822 行</td>
+</tr>
+<tr>
+<td>武汉 / 大学出版社</td>
+<td style="text-align:right">第 44892 行</td>
+<td style="text-align:right">第 403717 行</td>
+</tr>
+</tbody>
+</table>
+<p>普通的 Token Embedding 只看「大学出版社」，两次读到<strong>同一行</strong>。主干当然能区分它们，但得等 Attention 把前面的「北京」或「武汉」读进来，再逐层组合出机构名的含义。</p>
+<p>Engram 多了一张在训练中学出来的短语表。只要知道末尾两个 token 的 ID，就能直接查到<strong>不同的行</strong>。上表只看第一个 2-gram 哈希头，下面用北京这句看完整过程。</p>
+<p><strong>多个 token 一起决定查哪几行，查回的向量才会拼在一起。</strong> 最后更新的是「大学出版社」这个位置的隐状态。四个位置都还在，主干的词表权重也没有被改写。</p>
+<h2 id="2-跟着北京大学出版社跑一遍-engram"><a class="markdownIt-Anchor" href="#2-跟着北京大学出版社跑一遍-engram"></a> 2. 跟着「北京大学出版社」跑一遍 Engram</h2>
+<p>从上往下看。左边走主干，右边查短语。先看第 3 步和第 12 步，同一个位置的前两个数从 <code>[−0.3004, 4.0046]</code> 变成了 <code>[−0.2519, 4.3751]</code>。<strong>Engram 只负责这段变化。</strong> 第 3 步之所以出现 <code>4x</code>，是因为示例让主干的两个算子都原样返回了输入。</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20261211145100_2984712135/engram-forward.svg" alt="第 4 个位置的两条路径。主干在示例中做两次残差加法。Engram 从末尾两三个 token 的 ID 查到 16 行记忆，在 Gate 和主干汇合，最后把两条增量加回原隐状态。"></p>
+<p><em>图 1　圆圈编号对应下文。叠起来的方块表示多个哈希头。向量只显示前两个数，计算用的是完整向量。</em> <a href="/20261211145100_2984712135/engram-forward.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2601.07372#page=3">论文原图</a></p>
+<p>这里把<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py#L38-L58">官方 demo</a> 的输入换成中文，不加句首标记。数值来自 CPU 前向计算，使用随机初始化的权重（PyTorch 种子 42）。我们只跟踪<strong>第 4 个位置、第 1 路残差</strong>。小数能用来核对计算，不能用来判断模型有多了解这家出版社。</p>
+<h3 id="1~3-主干计算模拟"><a class="markdownIt-Anchor" href="#1~3-主干计算模拟"></a> 1～3　主干计算模拟</h3>
+<p><strong>1　Tokenize</strong>　先确定每个位置是什么，两条路才能指向同一个 token。分词器给出的词表 ID 如下。</p>
+<table>
+<thead>
+<tr>
+<th>token</th>
+<th style="text-align:right">这本书</th>
+<th style="text-align:right">由</th>
+<th style="text-align:right">北京</th>
+<th style="text-align:right">大学出版社</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词表 ID</td>
+<td style="text-align:right">40653</td>
+<td style="text-align:right">1516</td>
+<td style="text-align:right">6127</td>
+<td style="text-align:right"><strong>44892</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2　Vocab Embedding</strong>　整数 ID 只用来找行。为了让后面的网络能计算，主干从词表第 <code>44892</code> 行读出 1024 个浮点数。把这条向量叫作 <code>x</code>，开头是 <code>[−0.0751, 1.0011, …]</code>。</p>
+<p><strong>3　Previous Block</strong>　这次 Engram 插在第 2 个 Transformer Block 的入口，所以先要拿到第 1 个 Block 的输出。顺着图中两个 ⊕ 看，每个 ⊕ 都把<strong>绕过算子的输入</strong>和<strong>算子的输出</strong>相加。这样原来的信息可以保留，算子只需要提供增量。</p>
+<p>关键在于<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py#L380-L394">官方示例的这几行</a>。为了单独演示 Engram，作者让 Attention 和 MoE 都原样返回输入，同时保留了两次残差加法。只盯住 <code>x</code> 的第二个数就能算清楚。</p>
+<table>
+<thead>
+<tr>
+<th>占位算子</th>
+<th style="text-align:right">原输入</th>
+<th style="text-align:right">返回值</th>
+<th style="text-align:right">⊕ 相加后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attention</td>
+<td style="text-align:right">1.0011405</td>
+<td style="text-align:right">1.0011405</td>
+<td style="text-align:right"><strong>2.002281</strong></td>
+</tr>
+<tr>
+<td>MoE</td>
+<td style="text-align:right">2.002281</td>
+<td style="text-align:right">2.002281</td>
+<td style="text-align:right"><strong>4.004562</strong></td>
+</tr>
+</tbody>
+</table>
+<p>第一次是 <code>x + x = 2x</code>，第二次收到的已经是 <code>2x</code>，所以 <code>2x + 2x = 4x</code>。整条向量就这样变成 <code>[−0.3004, 4.0046, …]</code>。</p>
+<p><strong>真实模型没有这条固定的 ×4 规则。</strong> 真正的 Attention 会读上下文，MoE 会用选中的专家做变换，两个算子都会算出新的值。图里的 4 倍跟句子有 4 个 token、主干有 4 路残差都无关。</p>
+<h3 id="4~7-北京和大学出版社怎样合成一条记忆"><a class="markdownIt-Anchor" href="#4~7-北京和大学出版社怎样合成一条记忆"></a> 4～7　「北京」和「大学出版社」怎样合成一条记忆？</h3>
+<p><strong>4　Compress</strong>　回到第 1 步。Engram 用固定映射表给每个 token 换一个编号，让大小写等差异经过归一化后可以共用表项。这样能少存一些重复的短语。<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py#L60-L121">压缩映射实现</a></p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th style="text-align:right">这本书</th>
+<th style="text-align:right">由</th>
+<th style="text-align:right">北京</th>
+<th style="text-align:right">大学出版社</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主干查词表</td>
+<td style="text-align:right">40653</td>
+<td style="text-align:right">1516</td>
+<td style="text-align:right">6127</td>
+<td style="text-align:right"><strong>44892</strong></td>
+</tr>
+<tr>
+<td>Engram 算短语地址</td>
+<td style="text-align:right">31622</td>
+<td style="text-align:right">1280</td>
+<td style="text-align:right">5114</td>
+<td style="text-align:right"><strong>34803</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>5　N-gram Hash</strong>　如果给所有可能的两词、三词组合各留一行，表会非常大。哈希把一串有顺序的 ID 映射到有限的行号。在第 4 个位置，把窗口往左多伸一个 token，就能多查一种长度。</p>
+<table>
+<thead>
+<tr>
+<th>窗口</th>
+<th>输入的压缩 ID</th>
+<th style="text-align:right">第一个头的行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北京 / 大学出版社</td>
+<td><code>5114, 34803</code></td>
+<td style="text-align:right"><strong>114822</strong></td>
+</tr>
+<tr>
+<td>由 / 北京 / 大学出版社</td>
+<td><code>1280, 5114, 34803</code></td>
+<td style="text-align:right"><strong>5636203</strong></td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>展开看两个行号怎么算</summary>
+<p><a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py#L262-L324">官方哈希实现</a> 给当前位置、前一位、前两位分配不同的乘数。把各个 ID 乘上对应的数，结果按位异或，再除以该头的表段长度取余，最后加上表段的起点。行号从 0 算起。</p>
+<ul>
+<li>2-gram 混合后得到 <code>2699769611120738383</code>，除以 <code>646403</code> 余 <code>114822</code>。表段从 0 开始，行号就是 <code>114822</code>。</li>
+<li>3-gram 混合后得到 <code>2725744129831713103</code>，除以 <code>646537</code> 余 <code>464617</code>。加上前 8 个头占用的 <code>5171586</code> 行，得到 <code>5636203</code>。</li>
+</ul>
+</details>
+<p><strong>6　Embedding Lookup</strong>　行号只告诉我们去哪读，向量才是读出的内容。不同短语可能碰巧算到同一行，所以每种长度用 8 个哈希头分别查表。即使一个头发生碰撞，其余头仍有机会区分它们。</p>
+<ul>
+<li>2-gram 的第一个头读第 <code>114822</code> 行，开头是 <code>[−1.5232, −1.0680, …]</code>。</li>
+<li>3-gram 的第一个头读第 <code>5636203</code> 行，开头是 <code>[0.6774, 2.4413, …]</code>。</li>
+</ul>
+<p><strong>7　Concat</strong>　每行有 64 个数。先排好 2-gram 的 8 行，再接上 3-gram 的 8 行，得到 <code>512 + 512 = 1024</code> 个数。这样两种长度的信息都保留下来，下一步可以给它们分配不同的权重。</p>
+<p>现在看拼好的向量。第 1、2 个数是 <code>−1.5232、−1.0680</code>，第 513、514 个数是 <code>0.6774、2.4413</code>。<strong>这一步拼的是 16 行短语记忆。</strong>「北京」和「大学出版社」各自的主干 embedding 从头到尾都没有被拿来拼接。</p>
+<h3 id="8~10-查回来的信息这次该用多少"><a class="markdownIt-Anchor" href="#8~10-查回来的信息这次该用多少"></a> 8～10　查回来的信息，这次该用多少？</h3>
+<p><strong>8　Linear</strong>　把第 7 步 Concat 拼好的 1024 维短语向量记作 <code>X</code>。两次投影都用完整的 <code>X</code>，分别乘上 Key 和 Value 的权重矩阵，再加上各自的偏置。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.24999999999999992em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">y</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>X</mi><mo>×</mo><msup><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">y</mi></mrow><mi mathvariant="sans-serif">T</mi></msup><mo>+</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">y</mi></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>X</mi><mo>×</mo><msup><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow><mi mathvariant="sans-serif">T</mi></msup><mo>+</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathrm{Key}   &amp;= X \times \mathrm{Wkey}^{\mathsf{T}} + \mathrm{Bkey} \\
+\mathrm{Value} &amp;= X \times \mathrm{Wvalue}^{\mathsf{T}} + \mathrm{Bvalue}
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.186896em;vertical-align:-1.343448em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.843448em;"><span style="top:-3.91em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">K</span><span class="mord mathrm">e</span><span class="mord mathrm" style="margin-right:0.01389em;">y</span></span></span></span><span style="top:-2.316552em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm" style="margin-right:0.01389em;">V</span><span class="mord mathrm">a</span><span class="mord mathrm">l</span><span class="mord mathrm">u</span><span class="mord mathrm">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.343448em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.843448em;"><span style="top:-3.91em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord"><span class="mord mathrm" style="margin-right:0.01389em;">W</span><span class="mord mathrm">k</span><span class="mord mathrm">e</span><span class="mord mathrm" style="margin-right:0.01389em;">y</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9334479999999998em;"><span style="top:-3.1473400000000002em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathsf mtight">T</span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathrm">B</span><span class="mord mathrm">k</span><span class="mord mathrm">e</span><span class="mord mathrm" style="margin-right:0.01389em;">y</span></span></span></span><span style="top:-2.316552em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord"><span class="mord mathrm" style="margin-right:0.01389em;">W</span><span class="mord mathrm" style="margin-right:0.01389em;">v</span><span class="mord mathrm">a</span><span class="mord mathrm">l</span><span class="mord mathrm">u</span><span class="mord mathrm">e</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9334479999999998em;"><span style="top:-3.1473400000000002em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathsf mtight">T</span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathrm">B</span><span class="mord mathrm" style="margin-right:0.01389em;">v</span><span class="mord mathrm">a</span><span class="mord mathrm">l</span><span class="mord mathrm">u</span><span class="mord mathrm">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.343448em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>按 PyTorch 的存储方式，<code>X</code> 是一行，两个权重矩阵都是 1024 × 1024，右上角的 T 表示转置。这样，<code>X</code> 和矩阵的第一行做点积，再加上偏置的第一个数，就得到输出的第一维。</p>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>用在哪里</th>
+<th>向量开头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td>跟当前上下文比一比，决定用多少</td>
+<td><code>[−0.4534, 0.1284, …]</code></td>
+</tr>
+<tr>
+<td>Value</td>
+<td>提供准备加回主干的内容</td>
+<td><code>[−0.1767, 0.6479, …]</code></td>
+</tr>
+</tbody>
+</table>
+<p>比如 Key 的第一个数是 <code>−0.436762 − 0.016668 ≈ −0.4534</code>，Value 的第一个数是 <code>−0.145895 − 0.030840 ≈ −0.1767</code>。四路残差各有自己的 Key 投影，共用同一份 Value。<a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py#L350-L378">投影和门控实现</a></p>
+<p><strong>9　Gate</strong>　假设只改句子开头，末尾仍是「由 / 北京 / 大学出版社」。右边查到的记忆完全相同，真实模型左边的隐状态却可能随前文改变。于是第 3 步的隐状态在这里充当 Query，和右边的 Key 做比较。两者越匹配，门就开得越大。遇到一词多义或哈希碰撞，模型也可以压低不合适的内容。</p>
+<p>先把 Query 和 Key 分别归一化，再用点积把两条向量变成一个匹配分数。这里的 Dot 就是把对应位置的数相乘，再把 1024 个乘积加起来。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.24999999999999992em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>Q</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">RMSNorm</mi><mo>⁡</mo><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>K</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">RMSNorm</mi><mo>⁡</mo><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">y</mi></mrow><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>s</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">Dot</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>K</mi><mo stretchy="false">)</mo><mo>÷</mo><msqrt><mn>1024</mn></msqrt></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+Q &amp;= \operatorname{RMSNorm}(\mathrm{Query}) \\
+K &amp;= \operatorname{RMSNorm}(\mathrm{Key}) \\
+s &amp;= \operatorname{Dot}(Q,K) \div \sqrt{1024}
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:4.616095000000001em;vertical-align:-2.0580475000000007em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.5580475000000003em;"><span style="top:-4.7180475em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span></span></span><span style="top:-3.2180475em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span><span style="top:-1.6019524999999994em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.0580475000000007em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.5580475000000003em;"><span style="top:-4.7180475em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">R</span><span class="mord mathrm">M</span><span class="mord mathrm">S</span><span class="mord mathrm">N</span><span class="mord mathrm">o</span><span class="mord mathrm">r</span><span class="mord mathrm">m</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">Q</span><span class="mord mathrm">u</span><span class="mord mathrm">e</span><span class="mord mathrm">r</span><span class="mord mathrm" style="margin-right:0.01389em;">y</span></span><span class="mclose">)</span></span></span><span style="top:-3.2180475em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">R</span><span class="mord mathrm">M</span><span class="mord mathrm">S</span><span class="mord mathrm">N</span><span class="mord mathrm">o</span><span class="mord mathrm">r</span><span class="mord mathrm">m</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">K</span><span class="mord mathrm">e</span><span class="mord mathrm" style="margin-right:0.01389em;">y</span></span><span class="mclose">)</span></span></span><span style="top:-1.6019524999999994em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">D</span><span class="mord mathrm">o</span><span class="mord mathrm">t</span></span><span class="mopen">(</span><span class="mord mathnormal">Q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.956095em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1</span><span class="mord">0</span><span class="mord">2</span><span class="mord">4</span></span></span><span style="top:-2.916095em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.08390500000000001em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.0580475000000007em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>这次的点积是 −11.1328，除以 32 后得到 <strong>s ≈ −0.3479</strong>。这样缩放可以避免分量越多，分数的波动越大。接着，demo 对分数的绝对值开方，恢复原来的正负号，再用 Sigmoid 把它压到 0 和 1 之间。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.24999999999999992em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">sign</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>×</mo><msqrt><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi><mo separator="true">,</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo></mrow></msqrt></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">Sigmoid</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+t &amp;= \operatorname{sign}(s) \times \sqrt{\max(|s|, 10^{-6})} \\
+\mathrm{Gate} &amp;= \operatorname{Sigmoid}(t)
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.1438750000000004em;vertical-align:-1.3219375000000002em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8219375000000002em;"><span style="top:-3.8380625000000004em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span><span style="top:-2.3380625em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">G</span><span class="mord mathrm">a</span><span class="mord mathrm">t</span><span class="mord mathrm">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3219375000000002em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8219375000000002em;"><span style="top:-3.8380625000000004em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">s</span><span class="mord mathrm">i</span><span class="mord mathrm" style="margin-right:0.01389em;">g</span><span class="mord mathrm">n</span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.983875em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop">max</span><span class="mopen">(</span><span class="mord">∣</span><span class="mord mathnormal">s</span><span class="mord">∣</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-2.9438750000000002em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg width="400em" height="1.28em" viewbox="0 0 400000 1296" preserveaspectratio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.25612499999999994em;"><span></span></span></span></span></span></span></span><span style="top:-2.3380625em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">S</span><span class="mord mathrm">i</span><span class="mord mathrm" style="margin-right:0.01389em;">g</span><span class="mord mathrm">m</span><span class="mord mathrm">o</span><span class="mord mathrm">i</span><span class="mord mathrm">d</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3219375000000002em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>根号里的最小值是 0.000001，对本例没有影响。因为分数为负，开方后取负号，得到 <strong>t ≈ −0.5898</strong>。于是 Sigmoid(−0.5898) ≈ <strong>0.3567</strong>。这是第 1 路残差的门值，其他三路各自计算。<a target="_blank" rel="noopener" href="https://arxiv.org/html/2601.07372v2#S2.E4">论文公式 4</a> 在缩放后直接做 Sigmoid，复算图中数值时要保留 demo 里的开方。</p>
+<p>其实这里是一个attention操作。这里的gate其实对应的是原生attention中的softmax激活函数。</p>
+<p><strong>10　Multiply</strong>　门值是一个数，这一路的 1024 个分量共用它。把 Value 的每个数乘上 <code>0.3567</code>，就把这次的直接写入量控制在 Value 的约 35.67%。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mo>=</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo>×</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Direct} = \mathrm{Gate} \times \mathrm{Value}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord"><span class="mord mathrm">D</span><span class="mord mathrm">i</span><span class="mord mathrm">r</span><span class="mord mathrm">e</span><span class="mord mathrm">c</span><span class="mord mathrm">t</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord"><span class="mord mathrm">G</span><span class="mord mathrm">a</span><span class="mord mathrm">t</span><span class="mord mathrm">e</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord"><span class="mord mathrm" style="margin-right:0.01389em;">V</span><span class="mord mathrm">a</span><span class="mord mathrm">l</span><span class="mord mathrm">u</span><span class="mord mathrm">e</span></span></span></span></span></span></p>
+<ul>
+<li>第一维　<code>−0.1767 × 0.3567 ≈ −0.0630</code></li>
+<li>第二维　<code>0.6479 × 0.3567 ≈ 0.2311</code></li>
+</ul>
+<h3 id="11~13-attention-最后读到了什么"><a class="markdownIt-Anchor" href="#11~13-attention-最后读到了什么"></a> 11～13　Attention 最后读到了什么？</h3>
+<p><strong>11　ShortConv</strong>　第 10 步的输出分成两份。一份原样走图里的 Direct，保留刚查到的信息。另一份经过短卷积，把更早位置的写入量也考虑进来，扩大能看到的范围。</p>
+<p><strong>Gate 已经看过上下文了，为什么还要做卷积？</strong></p>
+<p>扩大感受野。看第 4 位「大学出版社」。它查到的最长短语是「由 / 北京 / 大学出版社」，刚好漏掉了第 1 位「这本书」。前文可以通过主干影响 Gate，但 Gate 只给整条 Value 乘上同一个 0 到 1 之间的数。比如第一维是 <code>−0.1767</code>，门开得再大也只能得到负数，关上则接近 0。</p>
+<p>ShortConv 给了第 4 位另一条路，能直接读到第 1 位查表并经过门控后的向量。<strong>每个通道都有自己的卷积权重</strong>，可以单独调整这一维。卷积只看当前和过去的位置，每个通道最多取 4 个数做加权求和。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Token    1  2  3 | 4  5  6 | 7  8  9 | 10 11 12</span><br><span class="line">               ↑         ↑         ↑          ↑</span><br><span class="line">            3-gram    3-gram    3-gram     3-gram</span><br><span class="line">               └─────────┴─────────┴──────────┘</span><br><span class="line">                              ↓</span><br><span class="line">                          ShortConv</span><br></pre></td></tr></table></figure>
+<p>这个例子说明了卷积能做什么。至于它对模型效果有多大帮助，可以看<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2601.07372#page=15">论文图 5</a> 的 <code>w/o short conv</code>。在 3B MoE 加 1.6B Engram 的实验中，完整配置的验证损失为 1.768，单独去掉短卷积后只略有上升。<a target="_blank" rel="noopener" href="https://arxiv.org/html/2601.07372v2#S6.SS2">作者的消融实验</a> 支持的结论是，短卷积带来了小幅收益，去掉它后 Engram 依然能工作。</p>
+<p>把各个位置的 Direct 按顺序排好。先对每个位置单独做 RMSNorm，再沿着序列做逐通道的因果卷积，最后过 SiLU。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.24999999999999992em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>N</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">RMSNorm</mi><mo>⁡</mo><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>C</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">Conv1D</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">v</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">SiLU</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+N &amp;= \operatorname{RMSNorm}(\mathrm{Direct}) \\
+C &amp;= \operatorname{Conv1D}(N) \\
+\mathrm{ShortConv} &amp;= \operatorname{SiLU}(C)
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:4.500000000000002em;vertical-align:-2.000000000000001em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.5000000000000004em;"><span style="top:-4.66em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span><span style="top:-3.16em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span><span style="top:-1.6599999999999993em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">S</span><span class="mord mathrm">h</span><span class="mord mathrm">o</span><span class="mord mathrm">r</span><span class="mord mathrm">t</span><span class="mord mathrm">C</span><span class="mord mathrm">o</span><span class="mord mathrm">n</span><span class="mord mathrm" style="margin-right:0.01389em;">v</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.000000000000001em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.5000000000000004em;"><span style="top:-4.66em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">R</span><span class="mord mathrm">M</span><span class="mord mathrm">S</span><span class="mord mathrm">N</span><span class="mord mathrm">o</span><span class="mord mathrm">r</span><span class="mord mathrm">m</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">D</span><span class="mord mathrm">i</span><span class="mord mathrm">r</span><span class="mord mathrm">e</span><span class="mord mathrm">c</span><span class="mord mathrm">t</span></span><span class="mclose">)</span></span></span><span style="top:-3.16em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">C</span><span class="mord mathrm">o</span><span class="mord mathrm">n</span><span class="mord mathrm" style="margin-right:0.01389em;">v</span><span class="mord mathrm">1</span><span class="mord mathrm">D</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mclose">)</span></span></span><span style="top:-1.6599999999999993em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mop"><span class="mord mathrm">S</span><span class="mord mathrm">i</span><span class="mord mathrm">L</span><span class="mord mathrm">U</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.000000000000001em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>这里的卷积核取 4 个点，每隔 3 个位置取一次。从第 4 位往回数，只有第 4 位「大学出版社」和第 1 位「这本书」落在句内，其余两点补零。前两个通道的卷积和分别是 0.2027 和 0.2483，经过 SiLU 得到 <code>[0.1116, 0.1395, …]</code>。</p>
+<details>
+<summary>展开看 0.1116 和 0.1395 怎么算</summary>
+<p><a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py#L123-L179">ShortConv</a> 把同一通道在两个位置的数分别乘权重后相加，得到卷积和 C。SiLU 把每个数乘上它自己的 Sigmoid 值。下表用未舍入的数计算。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">SiLU</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mo>×</mo><mi mathvariant="normal">Sigmoid</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{SiLU}(C) = C \times \operatorname{Sigmoid}(C)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">S</span><span class="mord mathrm">i</span><span class="mord mathrm">L</span><span class="mord mathrm">U</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">S</span><span class="mord mathrm">i</span><span class="mord mathrm" style="margin-right:0.01389em;">g</span><span class="mord mathrm">m</span><span class="mord mathrm">o</span><span class="mord mathrm">i</span><span class="mord mathrm">d</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mclose">)</span></span></span></span></span></p>
+<table>
+<thead>
+<tr>
+<th>通道</th>
+<th>第 1 位 × 权重</th>
+<th>第 4 位 × 权重</th>
+<th style="text-align:right">求和</th>
+<th style="text-align:right">SiLU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一维</td>
+<td>−0.1914 × (−0.4654)</td>
+<td>−0.3064 × (−0.3707)</td>
+<td style="text-align:right">0.2027</td>
+<td style="text-align:right"><strong>0.1116</strong></td>
+</tr>
+<tr>
+<td>第二维</td>
+<td>−0.3377 × 0.4788</td>
+<td>1.1232 × 0.3650</td>
+<td style="text-align:right">0.2483</td>
+<td style="text-align:right"><strong>0.1395</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>12　Add</strong>　先把第 10 步的 Direct 和第 11 步的 ShortConv 逐项相加，得到 Engram 本次的写入量 Update。再把它加回第 3 步的原隐状态 Residual，也就是第 9 步用作 Query 的那条向量。</p>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.24999999999999992em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">v</mi></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathrm{Update} &amp;= \mathrm{Direct} + \mathrm{ShortConv} \\
+\mathrm{Output} &amp;= \mathrm{Residual} + \mathrm{Update}
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.0000000000000004em;vertical-align:-1.2500000000000002em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.7500000000000002em;"><span style="top:-3.91em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">U</span><span class="mord mathrm">p</span><span class="mord mathrm">d</span><span class="mord mathrm">a</span><span class="mord mathrm">t</span><span class="mord mathrm">e</span></span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">O</span><span class="mord mathrm">u</span><span class="mord mathrm">t</span><span class="mord mathrm">p</span><span class="mord mathrm">u</span><span class="mord mathrm">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2500000000000002em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.7500000000000002em;"><span style="top:-3.91em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mord"><span class="mord mathrm">D</span><span class="mord mathrm">i</span><span class="mord mathrm">r</span><span class="mord mathrm">e</span><span class="mord mathrm">c</span><span class="mord mathrm">t</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathrm">S</span><span class="mord mathrm">h</span><span class="mord mathrm">o</span><span class="mord mathrm">r</span><span class="mord mathrm">t</span><span class="mord mathrm">C</span><span class="mord mathrm">o</span><span class="mord mathrm">n</span><span class="mord mathrm" style="margin-right:0.01389em;">v</span></span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mord"><span class="mord mathrm">R</span><span class="mord mathrm">e</span><span class="mord mathrm">s</span><span class="mord mathrm">i</span><span class="mord mathrm">d</span><span class="mord mathrm">u</span><span class="mord mathrm">a</span><span class="mord mathrm">l</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathrm">U</span><span class="mord mathrm">p</span><span class="mord mathrm">d</span><span class="mord mathrm">a</span><span class="mord mathrm">t</span><span class="mord mathrm">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2500000000000002em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<table>
+<thead>
+<tr>
+<th>进入 ⊕ 的向量</th>
+<th style="text-align:right">第一维</th>
+<th style="text-align:right">第二维</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 3 步 · 原隐状态</td>
+<td style="text-align:right">−0.300384</td>
+<td style="text-align:right">4.004562</td>
+</tr>
+<tr>
+<td>第 10 步 · 直接写入</td>
+<td style="text-align:right">−0.063037</td>
+<td style="text-align:right">0.231075</td>
+</tr>
+<tr>
+<td>第 11 步 · 短卷积</td>
+<td style="text-align:right">+0.111569</td>
+<td style="text-align:right">0.139476</td>
+</tr>
+<tr>
+<td><strong>第 12 步 · 更新后</strong></td>
+<td style="text-align:right"><strong>−0.2519</strong></td>
+<td style="text-align:right"><strong>4.3751</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>13　Attention</strong>　拿第二维看，Engram 一共补了 <code>0.231075 + 0.139476 = 0.370551</code>。加回原值，<code>4.004562 + 0.370551 ≈ 4.3751</code>。本层 Attention 读到这个新向量，接下来做跨位置的信息交互时，就能用上这份短语信息。</p>
+<h2 id="3-加了-engram推理到底快了没有"><a class="markdownIt-Anchor" href="#3-加了-engram推理到底快了没有"></a> 3. 加了 Engram，推理到底快了没有？</h2>
+<p><strong>如果看每秒生成多少 token，论文实测略有下降。</strong> Engram 的收益要看另一笔账。同样的计算预算，模型能不能答得更好？再多放一张 1000 亿参数的表，每个 token 需要多等多久？<strong>Engram 的核心收益是提高单位计算量所能获得的模型能力。</strong></p>
+<h3 id="同样的计算预算能把更多计算留给上下文"><a class="markdownIt-Anchor" href="#同样的计算预算能把更多计算留给上下文"></a> 同样的计算预算，能把更多计算留给上下文</h3>
+<p>「北京大学出版社」是反复出现的固定组合。走普通主干时，模型每次都要从分散的 token 里逐层组合出这个概念。训练好的 Engram 可以较早提供一份现成的表示，让后续层把更多计算用在「这本书和这家出版社是什么关系」上。<a target="_blank" rel="noopener" href="https://arxiv.org/html/2601.07372v2#S6.SS1">论文第 6.1 节</a> 把这种现象称为有效深度增加。前向时各层依然照常执行。</p>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/html/2601.07372v2#S4.T1">论文表 1</a> 把 MoE-27B 的一部分专家参数换成了 Engram 记忆。两者总参数均为 26.7B，每个 token 激活的参数均为 3.8B（不计输入词表）。在相同的训练预算下，MMLU-Redux 准确率从 <strong>60.6% 提高到 64.0%</strong>。这是同等预算下的效果收益。</p>
+<h3 id="查表可以提前做吞吐仍有开销"><a class="markdownIt-Anchor" href="#查表可以提前做吞吐仍有开销"></a> 查表可以提前做，吞吐仍有开销</h3>
+<p>回看图 1，<strong>第 5 步算行号只需要 token ID，直到第 9 步才需要主干隐状态</strong>。这给推理系统留下了两种节省开销的方式。</p>
+<ul>
+<li><strong>只搬用到的行。</strong> 图里每个位置读取 <code>2 × 8 × 64 = 1024</code> 个数。只要哈希头数、短语长度种类和每行宽度不变，表的行数翻倍，每次仍然读这 1024 个数。</li>
+<li><strong>把搬运和计算重叠起来。</strong> GPU 算第一个 Block 时，CPU 就可以算好行号，从主机内存取出对应的行，经 PCIe 发往 GPU。进入第二个 Block 时，提前到达的数据可以直接用。只有没来得及搬完的部分才需要额外等。<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2601.07372#page=5">论文图 2</a></li>
+</ul>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20261211145100_2984712135/engram-prefetch.svg" alt="从左到右，主机查表和 PCIe 传输与 GPU 上第一个 Block 的计算同时进行，取回的行和主干隐状态在第二个 Block 汇合。"></p>
+<p><em>图 2　同一组 ID 同时启动两条路径。上面准备短语向量，下面计算主干隐状态。方块宽度只示意先后关系，不代表实测耗时。</em></p>
+<p>查表和传输可以提前，Linear、Gate、ShortConv 仍然要算。<a target="_blank" rel="noopener" href="https://arxiv.org/html/2601.07372v2#S6.T4">论文表 4</a> 在 NVIDIA H800 上用 nano-vLLM 测了 512 条序列，长度在 100～1024 之间均匀采样。作者给两种稠密主干的第二个 Block 加入 100B 参数的 Engram 表，整张表放在主机内存中。</p>
+<table>
+<thead>
+<tr>
+<th>主干</th>
+<th style="text-align:right">原吞吐（tok/s）</th>
+<th style="text-align:right">加入 Engram（tok/s）</th>
+<th style="text-align:right">变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4B Dense</td>
+<td style="text-align:right">9,031.62</td>
+<td style="text-align:right">8,858.28</td>
+<td style="text-align:right">−1.92%</td>
+</tr>
+<tr>
+<td>8B Dense</td>
+<td style="text-align:right">6,315.52</td>
+<td style="text-align:right">6,140.02</td>
+<td style="text-align:right">−2.78%</td>
+</tr>
+</tbody>
+</table>
+<p>这两组实验用不到 3% 的吞吐损失，给模型增加了一张放在显存之外的 1000 亿参数记忆表。换一台机器，实际要等多久，关键看第一个 Block 算完时，要用的那些行到了没有。</p>
+
+    </div>
+
+    
+    
+    
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>caijizhuo
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://caijizhuo.github.io/20261211145100_2984712135/" title="跟着「北京大学出版社」看懂 Engram 的数据流">https://caijizhuo.github.io/20261211145100_2984712135/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-cn" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/" rel="tag"># 推理优化</a>
+              <a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" rel="tag"># 大模型</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/20261020015000_1212527942/" rel="prev" title="vLLM V1 相比 V0 有哪些新特性">
+      <i class="fa fa-chevron-left"></i> vLLM V1 相比 V0 有哪些新特性
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%90%8C%E4%B8%80%E4%B8%AA%E5%A4%A7%E5%AD%A6%E5%87%BA%E7%89%88%E7%A4%BE%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%9F%A5%E4%B8%A4%E5%BC%A0%E8%A1%A8"><span class="nav-number">1.</span> <span class="nav-text"> 1. 同一个「大学出版社」，为什么要查两张表？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E8%B7%9F%E7%9D%80%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%87%BA%E7%89%88%E7%A4%BE%E8%B7%91%E4%B8%80%E9%81%8D-engram"><span class="nav-number">2.</span> <span class="nav-text"> 2. 跟着「北京大学出版社」跑一遍 Engram</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1~3-%E4%B8%BB%E5%B9%B2%E8%AE%A1%E7%AE%97%E6%A8%A1%E6%8B%9F"><span class="nav-number">2.1.</span> <span class="nav-text"> 1～3　主干计算模拟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4~7-%E5%8C%97%E4%BA%AC%E5%92%8C%E5%A4%A7%E5%AD%A6%E5%87%BA%E7%89%88%E7%A4%BE%E6%80%8E%E6%A0%B7%E5%90%88%E6%88%90%E4%B8%80%E6%9D%A1%E8%AE%B0%E5%BF%86"><span class="nav-number">2.2.</span> <span class="nav-text"> 4～7　「北京」和「大学出版社」怎样合成一条记忆？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8~10-%E6%9F%A5%E5%9B%9E%E6%9D%A5%E7%9A%84%E4%BF%A1%E6%81%AF%E8%BF%99%E6%AC%A1%E8%AF%A5%E7%94%A8%E5%A4%9A%E5%B0%91"><span class="nav-number">2.3.</span> <span class="nav-text"> 8～10　查回来的信息，这次该用多少？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#11~13-attention-%E6%9C%80%E5%90%8E%E8%AF%BB%E5%88%B0%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">2.4.</span> <span class="nav-text"> 11～13　Attention 最后读到了什么？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%8A%A0%E4%BA%86-engram%E6%8E%A8%E7%90%86%E5%88%B0%E5%BA%95%E5%BF%AB%E4%BA%86%E6%B2%A1%E6%9C%89"><span class="nav-number">3.</span> <span class="nav-text"> 3. 加了 Engram，推理到底快了没有？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E7%9A%84%E8%AE%A1%E7%AE%97%E9%A2%84%E7%AE%97%E8%83%BD%E6%8A%8A%E6%9B%B4%E5%A4%9A%E8%AE%A1%E7%AE%97%E7%95%99%E7%BB%99%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="nav-number">3.1.</span> <span class="nav-text"> 同样的计算预算，能把更多计算留给上下文</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%A5%E8%A1%A8%E5%8F%AF%E4%BB%A5%E6%8F%90%E5%89%8D%E5%81%9A%E5%90%9E%E5%90%90%E4%BB%8D%E6%9C%89%E5%BC%80%E9%94%80"><span class="nav-number">3.2.</span> <span class="nav-text"> 查表可以提前做，吞吐仍有开销</span></a></li></ol></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="caijizhuo"
+      src="/images/portrait.jpg">
+  <p class="site-author-name" itemprop="name">caijizhuo</p>
+  <div class="site-description" itemprop="description">Looks delicious</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">77</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">24</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/caijizhuo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;caijizhuo" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:zhao_yingzhuo@foxmail.com" title="E-Mail → mailto:zhao_yingzhuo@foxmail.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+
+
+      </div>
+        <div class="back-to-top motion-element">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">caijizhuo</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-area"></i>
+    </span>
+      <span class="post-meta-item-text">站点总字数：</span>
+    <span title="站点总字数">94k</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">5:43</span>
+</div><script src="https://unpkg.com/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+
+<script>
+var options = {
+  bottom: '72px',
+  right: 'unset',
+  left: '16px',
+  time: '0.5s',
+  mixColor: 'transparent',
+  backgroundColor: 'transparent',
+  buttonColorDark: '#100f2c',
+  buttonColorLight: '#fff',
+  saveInCookies: true,
+  label: '🌓',
+  autoMatchOsTheme: false
+}
+const darkmode = new Darkmode(options);
+window.darkmode = darkmode;
+darkmode.showWidget();
+</script>
+
+
+        
+<div class="busuanzi-count">
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/pjax/pjax.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+  <script>
+var pjax = new Pjax({
+  selectors: [
+    'head title',
+    '#page-configurations',
+    '.content-wrap',
+    '.post-toc-wrap',
+    '.languages',
+    '#pjax'
+  ],
+  switches: {
+    '.post-toc-wrap': Pjax.switches.innerHTML
+  },
+  analytics: false,
+  cacheBust: false,
+  scrollTo : !CONFIG.bookmark.enable
+});
+
+window.addEventListener('pjax:success', () => {
+  document.querySelectorAll('script[data-pjax], script#page-configurations, #pjax script').forEach(element => {
+    var code = element.text || element.textContent || element.innerHTML || '';
+    var parent = element.parentNode;
+    parent.removeChild(element);
+    var script = document.createElement('script');
+    if (element.id) {
+      script.id = element.id;
+    }
+    if (element.className) {
+      script.className = element.className;
+    }
+    if (element.type) {
+      script.type = element.type;
+    }
+    if (element.src) {
+      script.src = element.src;
+      // Force synchronous loading of peripheral JS.
+      script.async = false;
+    }
+    if (element.dataset.pjax !== undefined) {
+      script.dataset.pjax = '';
+    }
+    if (code !== '') {
+      script.appendChild(document.createTextNode(code));
+    }
+    parent.appendChild(script);
+  });
+  NexT.boot.refresh();
+  // Define Motion Sequence & Bootstrap Motion.
+  if (CONFIG.motion.enable) {
+    NexT.motion.integrator
+      .init()
+      .add(NexT.motion.middleWares.subMenu)
+      .add(NexT.motion.middleWares.postList)
+      .bootstrap();
+  }
+  NexT.utils.updateSidebarPosition();
+});
+</script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+<script data-pjax>
+if (document.querySelectorAll('pre.mermaid').length) {
+  NexT.utils.getScript('//cdn.jsdelivr.net/npm/mermaid@8/dist/mermaid.min.js', () => {
+    mermaid.initialize({
+      theme    : 'forest',
+      logLevel : 3,
+      flowchart: { curve     : 'linear' },
+      gantt    : { axisFormat: '%m/%d/%Y' },
+      sequence : { actorMargin: 50 }
+    });
+  }, window.mermaid);
+}
+</script>
+
+
+    <div id="pjax">
+  
+
+  
+      
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@0/dist/katex.min.css">
+
+
+  
+
+    </div>
+
+  <link rel="stylesheet" href="/dist/APlayer.min.css">
+  <div id="aplayer"></div>
+  <script type="text/javascript" src="/dist/APlayer.min.js"></script>
+  <script type="text/javascript" src="/dist/music.js"></script>
+
+        <style>
+            [bg-lazy] {
+                background-image: none !important;
+                background-color: #eee !important;
+            }
+        </style>
+        <script>
+            window.imageLazyLoadSetting = {
+                isSPA: true,
+                preloadRatio: 3,
+                processImages: null,
+            };
+        </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(r){r.imageLazyLoadSetting.processImages=t;var e=r.imageLazyLoadSetting.isSPA,n=r.imageLazyLoadSetting.preloadRatio||1,c=a();function a(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(){e&&(c=a());for(var t,o=0;o<c.length;o++)0<=(t=(t=c[o]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(r.innerHeight*n||document.documentElement.clientHeight*n)&&function(){var t,e,n,a,i=c[o];e=function(){c=c.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(n=new Image,a=t.getAttribute("data-original"),n.onload=function(){t.src=a,t.removeAttribute("data-original"),e&&e()},t.src!==a&&(n.src=a))}()}function i(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",i),r.addEventListener("resize",i),r.addEventListener("orientationchange",i)}(this);</script></body>
+</html>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 820 1120" width="820" height="1120" role="img" aria-labelledby="title desc">
+  <title id="title">第 4 个 token「大学出版社」如何得到 Engram 的补充信息</title>
+  <desc id="desc">从上往下读。左边用 44892 查词向量。示例的前一层有两次恒等映射加残差。右边把相同的词表 ID 重新编号，按 2-gram 和 3-gram 各查八行。两路在第 9 步相遇，门值 0.3567 乘以 value。第 12 步把原隐状态、门控后的向量和短卷积结果相加，交给 Attention。</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; font:18px Arial,"PingFang SC","Microsoft YaHei",sans-serif; fill:#151515 }
+      .num { font:bold 15px Arial,sans-serif }
+      .val { font:16px Menlo,Consolas,monospace }
+      .note { font-size:16px; fill:#393939 }
+      .paper { fill:#f5f5f5; stroke:#171717; stroke-width:1.25 }
+      .token { fill:#e4d7e9; stroke:#9969ac; stroke-width:1.1 }
+      .window { fill:none; stroke:#292929; stroke-width:1; stroke-dasharray:4 4 }
+      .op { stroke:#111; stroke-width:1.45; stroke-linejoin:round }
+      .peach { fill:#ffe8d0 }
+      .lilac { fill:#e4d9e9 }
+      .green { fill:#d9ead7 }
+      .blue { fill:#dce9fa }
+      .link,.wire { fill:none; stroke:#171717; stroke-width:1.55; stroke-linejoin:round }
+      .link { marker-end:url(#arrow) }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.3" markerHeight="6.3" orient="auto">
+      <path d="M0 0 10 5 0 10 2.8 5Z" fill="#171717"/>
+    </marker>
+    <circle id="badge" r="13" fill="#fff" stroke="#161616" stroke-width="1.2"/>
+    <g id="add">
+      <circle r="13" class="op" fill="#fff"/>
+      <path class="wire" d="M-12 0H12M0 -12V12"/>
+    </g>
+    <g id="hash">
+      <rect x="-75" y="-11" width="174" height="56" rx="4" class="op green" opacity=".35"/>
+      <rect x="-81" y="-5.5" width="174" height="56" rx="4" class="op green" opacity=".65"/>
+      <rect x="-87" width="174" height="56" rx="4" class="op green"/>
+    </g>
+    <g id="lookup">
+      <rect x="-97" y="-13" width="222" height="65" rx="7" class="op lilac" opacity=".38"/>
+      <rect x="-104" y="-6.5" width="222" height="65" rx="7" class="op lilac" opacity=".68"/>
+      <rect x="-111" width="222" height="65" rx="7" class="op lilac"/>
+    </g>
+    <path id="project" class="op blue" d="M-80 0H80L120 64H-120Z"/>
+  </defs>
+
+  <rect width="820" height="1120" fill="#fff"/>
+  <g id="step-1">
+    <use xlink:href="#badge" x="45" y="42"/><text class="num" x="45" y="47">1</text>
+    <text x="108" y="48">Tokenize</text>
+    <path class="link" d="M155 42H185"/>
+    <rect class="token" x="189" y="13" width="133" height="58" rx="4"/>
+    <rect class="token" x="335" y="13" width="97" height="58" rx="4"/>
+    <rect class="token" x="445" y="13" width="110" height="58" rx="4"/>
+    <rect class="token" x="568" y="13" width="211" height="58" rx="4"/>
+    <text x="255" y="36">这本书</text><text class="val" x="255" y="59">40653</text>
+    <text x="383" y="36">由</text><text class="val" x="383" y="59">1516</text>
+    <text x="500" y="36">北京</text><text class="val" x="500" y="59">6127</text>
+    <text x="673" y="36">大学出版社</text><text class="val" x="673" y="59">44892</text>
+    <rect class="window" x="562" y="7" width="223" height="70"/>
+    <path class="wire" d="M189 78V85H779V78"/>
+    <path class="link" d="M410 85V101H144V126"/>
+    <path class="link" d="M410 101H542V126"/>
+    <circle cx="410" cy="101" r="3"/>
+    <text class="val" x="144" y="94">44892</text>
+  </g>
+
+  <!-- Backbone. Both placeholder modules in block 0 return their input. -->
+  <g id="step-2">
+    <rect x="24" y="126" width="240" height="65" rx="5" class="op" fill="#f9d7d5"/>
+    <use xlink:href="#badge" x="31" y="130"/><text class="num" x="31" y="135">2</text>
+    <text x="144" y="151">Vocab Embedding</text>
+    <text class="val" x="144" y="177">[−0.0751, 1.0011, …]</text>
+  </g>
+  <g id="step-3">
+    <rect x="15" y="222" width="258" height="397" rx="17" class="paper"/>
+    <use xlink:href="#badge" x="31" y="228"/><text class="num" x="31" y="233">3</text>
+    <text x="144" y="248">Previous Block</text>
+    <text class="note" x="144" y="270">Identity · demo only</text>
+    <path class="wire" d="M144 191V221M144 279V288"/>
+    <text x="159" y="213">x</text>
+    <path class="link" d="M144 288V304"/>
+    <path class="link" d="M144 288H45Q34 288 34 299V361Q34 372 45 372H131"/>
+    <circle cx="144" cy="288" r="3"/>
+    <rect class="op peach" x="61" y="304" width="166" height="36" rx="5"/>
+    <text x="144" y="328">Attention(x) = x</text>
+    <path class="link" d="M144 340V359"/>
+    <use xlink:href="#add" x="144" y="372"/>
+    <text x="211" y="378">x + x = 2x</text>
+    <text class="val" x="144" y="411">[−0.1502, 2.0023, …]</text>
+    <path class="link" d="M144 420V447"/>
+    <path class="link" d="M144 431H45Q34 431 34 442V501Q34 512 45 512H131"/>
+    <circle cx="144" cy="431" r="3"/>
+    <rect class="op peach" x="61" y="447" width="166" height="36" rx="5"/>
+    <text x="144" y="471">MoE(2x) = 2x</text>
+    <path class="link" d="M144 483V499"/>
+    <use xlink:href="#add" x="144" y="512"/>
+    <text x="213" y="518">2x + 2x</text>
+    <path class="link" d="M144 525V544"/>
+    <rect class="op peach" x="32" y="544" width="224" height="59" rx="3"/>
+    <text x="144" y="567">Input Hidden = 4x</text>
+    <text class="val" x="144" y="590">[−0.3004, 4.0046, …]</text>
+  </g>
+
+  <!-- Engram. Each stack has eight heads. Numbers show the first head. -->
+  <rect class="paper" x="287" y="111" width="524" height="604"/>
+  <g id="step-4">
+    <rect class="op green" x="370" y="126" width="344" height="65" rx="4"/>
+    <use xlink:href="#badge" x="377" y="130"/><text class="num" x="377" y="135">4</text>
+    <text x="542" y="151">Compress</text>
+    <text class="val" x="542" y="177">[31622, 1280, 5114, 34803]</text>
+    <path class="link" d="M542 191V208H415V227"/>
+    <path class="link" d="M542 208H674V227"/>
+    <circle cx="542" cy="208" r="3"/>
+    <rect class="window" x="320" y="227" width="190" height="45"/>
+    <rect class="token" x="327" y="234" width="84" height="31" rx="3"/>
+    <rect class="token" x="419" y="234" width="84" height="31" rx="3"/>
+    <text class="val" x="369" y="255">5114</text><text class="val" x="461" y="255">34803</text>
+    <rect class="window" x="560" y="227" width="228" height="45"/>
+    <rect class="token" x="567" y="234" width="65" height="31" rx="3"/>
+    <rect class="token" x="639" y="234" width="65" height="31" rx="3"/>
+    <rect class="token" x="711" y="234" width="70" height="31" rx="3"/>
+    <text class="val" x="599" y="255">1280</text><text class="val" x="671" y="255">5114</text><text class="val" x="746" y="255">34803</text>
+  </g>
+  <g id="step-5">
+    <path class="link" d="M415 272V304"/><path class="link" d="M674 272V304"/>
+    <use xlink:href="#hash" x="415" y="304"/><use xlink:href="#hash" x="674" y="304"/>
+    <use xlink:href="#badge" x="331" y="307"/><text class="num" x="331" y="312">5</text>
+    <text x="415" y="327">2-gram Hash</text><text x="674" y="327">3-gram Hash</text>
+    <text class="val" x="415" y="348">114822</text><text class="val" x="674" y="348">5636203</text>
+  </g>
+  <g id="step-6">
+    <path class="link" d="M415 360V401"/><path class="link" d="M674 360V401"/>
+    <use xlink:href="#lookup" x="415" y="401"/><use xlink:href="#lookup" x="674" y="401"/>
+    <use xlink:href="#badge" x="310" y="406"/><text class="num" x="310" y="411">6</text>
+    <text x="415" y="426">2-gram Embedding</text><text x="674" y="426">3-gram Embedding</text>
+    <text class="val" x="415" y="452">[−1.5232, −1.0680, …]</text>
+    <text class="val" x="674" y="452">[0.6774, 2.4413, …]</text>
+  </g>
+  <g id="step-7">
+    <path class="link" d="M415 466V516"/><path class="link" d="M674 466V516"/>
+    <text class="val" x="465" y="495">8 × 64</text><text class="val" x="724" y="495">8 × 64</text>
+    <rect class="op green" x="371" y="516" width="342" height="61" rx="4"/>
+    <use xlink:href="#badge" x="378" y="520"/><text class="num" x="378" y="525">7</text>
+    <text x="542" y="541">Concat</text><text class="val" x="542" y="564">512 + 512 → 1024</text>
+  </g>
+  <g id="step-8">
+    <path class="link" d="M542 577V598H415V627"/><path class="link" d="M542 598H674V627"/>
+    <circle cx="542" cy="598" r="3"/>
+    <use xlink:href="#project" x="415" y="627"/><use xlink:href="#project" x="674" y="627"/>
+    <use xlink:href="#badge" x="337" y="630"/><text class="num" x="337" y="635">8</text>
+    <text x="415" y="651">Linear · Key</text><text x="674" y="651">Linear · Value</text>
+    <text class="val" x="415" y="678">[−0.4534, 0.1284, …]</text><text class="val" x="674" y="678">[−0.1767, 0.6479, …]</text>
+  </g>
+
+  <!-- Only the gate needs the backbone's hidden state. -->
+  <g id="step-9">
+    <path class="link" d="M144 603V749"/><path class="link" d="M415 691V749"/>
+    <circle cx="144" cy="668" r="3"/>
+    <text class="note" x="181" y="731">Query</text>
+    <rect class="op green" x="103" y="749" width="350" height="64" rx="4"/>
+    <use xlink:href="#badge" x="109" y="754"/><text class="num" x="109" y="759">9</text>
+    <text x="278" y="775">Gate · Scaled Dot Product</text>
+    <text class="val" x="278" y="799">0.3567</text>
+  </g>
+  <g id="step-10">
+    <path class="link" d="M453 781H660"/><path class="link" d="M674 691V767"/>
+    <use xlink:href="#badge" x="504" y="757"/><text class="num" x="504" y="762">10</text>
+    <text x="564" y="763">Multiply</text>
+    <circle class="op green" cx="674" cy="781" r="14"/>
+    <path class="wire" d="M665 772L683 790M665 790L683 772"/>
+    <text class="val" x="674" y="822">[−0.0630, 0.2311, …]</text>
+    <path class="link" d="M674 832V888"/>
+    <circle cx="674" cy="849" r="3"/>
+  </g>
+  <g id="step-11">
+    <path class="link" d="M723 866V888"/>
+    <text class="note" x="756" y="863">pos. 1</text>
+    <text class="note" x="638" y="879">pos. 4</text>
+    <use xlink:href="#project" x="674" y="888"/>
+    <use xlink:href="#badge" x="596" y="891"/><text class="num" x="596" y="896">11</text>
+    <text x="674" y="912">ShortConv</text><text class="val" x="674" y="939">[0.1116, 0.1395, …]</text>
+  </g>
+  <g id="step-12">
+    <path class="link" d="M144 668H34V995H367"/>
+    <path class="link" d="M674 849H380V982"/>
+    <path class="link" d="M674 952V995H393"/>
+    <text class="note" x="144" y="981">Residual</text><text class="note" x="419" y="926">Direct</text>
+    <use xlink:href="#add" x="380" y="995"/>
+    <use xlink:href="#badge" x="288" y="970"/><text class="num" x="288" y="975">12</text>
+    <text x="328" y="976">Add</text>
+    <text class="val" x="380" y="1033">[−0.2519, 4.3751, …]</text>
+  </g>
+  <g id="step-13">
+    <path class="link" d="M380 1043V1066"/>
+    <rect class="op peach" x="278" y="1066" width="204" height="40" rx="5"/>
+    <use xlink:href="#badge" x="285" y="1071"/><text class="num" x="285" y="1076">13</text>
+    <text x="380" y="1092">Attention</text>
+  </g>
+</svg>
