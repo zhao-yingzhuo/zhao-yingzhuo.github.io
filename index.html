@@ -209,7 +209,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/20261211145100_2984712135/" class="post-title-link" itemprop="url">跟着「北京大学出版社」看懂 Engram 的数据流</a>
+            <a href="/20261211145100_2984712135/" class="post-title-link" itemprop="url">Engram 的数据流</a>
         </h2>
 
         <div class="post-meta">
@@ -226,7 +226,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-12-14 17:04:12" itemprop="dateModified" datetime="2026-12-14T17:04:12+08:00">2026-12-14</time>
+                <time title="修改时间：2026-12-15 14:53:42" itemprop="dateModified" datetime="2026-12-15T14:53:42+08:00">2026-12-15</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -3184,7 +3184,7 @@ mHC 的核心创新是引入 Sinkhorn 归一化：将组合矩阵 comb 约束为
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-12-14 17:31:42" itemprop="dateModified" datetime="2026-12-14T17:31:42+08:00">2026-12-14</time>
+                <time title="修改时间：2026-12-15 15:38:48" itemprop="dateModified" datetime="2026-12-15T15:38:48+08:00">2026-12-15</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -3202,7 +3202,7 @@ mHC 的核心创新是引入 Sinkhorn 归一化：将组合矩阵 comb 约束为
                 <i class="far fa-file-word"></i>
               </span>
                 <span class="post-meta-item-text">本文字数：</span>
-              <span>9k</span>
+              <span>9.2k</span>
             </span>
             <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
@@ -3374,6 +3374,48 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
 <h2 id="compressor"><a class="markdownIt-Anchor" href="#compressor"></a> compressor</h2>
 <p>对于 compressor，主要将多个 kv cache 按照压缩率压缩：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">token  0 1 2 3 | 4 5 6 7 | 8 9 10 11  </span><br><span class="line">        ↓          ↓           ↓  </span><br><span class="line">        score softmax+加权求和  </span><br><span class="line">        ↓          ↓           ↓  </span><br><span class="line">kv_cache[0]   kv_cache[1]   kv_cache[2]  </span><br></pre></td></tr></table></figure>
+<p><a href="/20260323103553_1895214780/v4-compressor.svg"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/v4-compressor.svg" alt="DeepSeek V4 Pro 的 CSA Compressor 架构图。蓝色表示上一组，橙色表示本组。图中的 ln(3) 是为演示 Softmax 选取的门控分数。"></a><br>
+每个 token 经过 Wkv 投影得到 1024 维向量，可以分成两部分：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">         前 512 维       后 512 维</span><br><span class="line">Token 0  [   A0   ]     [   B0   ]</span><br><span class="line">Token 1  [   A1   ]     [   B1   ]</span><br><span class="line">Token 2  [   A2   ]     [   B2   ]</span><br><span class="line">Token 3  [   A3   ]     [   B3   ]</span><br><span class="line">Token 4  [   A4   ]     [   B4   ]</span><br><span class="line">Token 5  [   A5   ]     [   B5   ]</span><br><span class="line">Token 6  [   A6   ]     [   B6   ]</span><br><span class="line">Token 7  [   A7   ]     [   B7   ]</span><br></pre></td></tr></table></figure>
+<p>实际压缩过程如下。</p>
+<table>
+<thead>
+<tr>
+<th>压缩结果</th>
+<th>上一组的前512维</th>
+<th>当前组的后512维</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KV[0]</td>
+<td>空，权重为 0</td>
+<td>B0～B3</td>
+</tr>
+<tr>
+<td>KV[1]</td>
+<td>A0～A3</td>
+<td>B4～B7</td>
+</tr>
+<tr>
+<td>KV[2]</td>
+<td>A4～A7</td>
+<td>B8～B11</td>
+</tr>
+<tr>
+<td>KV[3]</td>
+<td>A8～A11</td>
+<td>B12～B15</td>
+</tr>
+</tbody>
+</table>
+<p>第一次压缩时，由于不存在上一组，官方实现会将缺失部分的 KV 初始化为 0，对应的 score 初始化为 -inf，经过 Softmax 后权重自然为 0。</p>
+<p>因此，每个 token 的两部分投影具有不同用途：</p>
+<ul>
+<li>后 512 维参与当前组的压缩。</li>
+<li>前 512 维参与下一组的压缩。<br>
+这也是为什么压缩率是 4，但每次压缩最多涉及 8 个 token。它的窗口大小是 8，滑动步长是 4，相邻两个压缩结果共享 4 个 token 的信息。</li>
+</ul>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">compressor_forward</span>(<span class="params">kv, past_state=<span class="literal">None</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    kv: 当前窗口的输入 [1, hidden_size]</span></span><br><span class="line"><span class="string">    past_state: 前一个窗口缓存的状态 (pre_state)</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 1. 线性投影（图左侧）</span></span><br><span class="line">    kv_state = kv_proj(kv)              <span class="comment"># [1, 2 * head_dim]</span></span><br><span class="line">    score_state = gate_proj(kv)         <span class="comment"># [1, 2 * head_dim]</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 2. 当前窗口状态（cur_state）</span></span><br><span class="line">    cur_state = kv_state                <span class="comment"># [4, 2 * head_dim]（假设窗口大小为4）</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 3. 拼接前一个窗口的状态（pre_state）和当前状态（cur_state）</span></span><br><span class="line">    <span class="keyword">if</span> past_state <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        pre_state = past_state          <span class="comment"># [4, 2 * head_dim]</span></span><br><span class="line">        cat_state = cat(pre_state, cur_state)  <span class="comment"># [8, 2 * head_dim] -&gt; 代表8个token</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        cat_state = cur_state</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 4. 门控权重计算（图左侧）</span></span><br><span class="line">    score = softmax(score_state + APE)  <span class="comment"># APE: 绝对位置编码</span></span><br><span class="line">    <span class="comment"># 将score与cat_state结合</span></span><br><span class="line">    <span class="comment"># 图中显示：kv_state * softmax(score_state + APE) -&gt; sum -&gt; RMSNorm</span></span><br><span class="line">    weighted = kv_state * score</span><br><span class="line">    compressed = RMSNorm(<span class="built_in">sum</span>(weighted)) <span class="comment"># 最终压缩后的输出</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 5. 更新状态</span></span><br><span class="line">    new_past_state = cur_state</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> compressed, new_past_state</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <h2 id="csa-compressed-sparse-attention"><a class="markdownIt-Anchor" href="#csa-compressed-sparse-attention"></a> CSA Compressed Sparse Attention</h2>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">csa_attention_forward</span>(<span class="params">x, past_kv=<span class="literal">None</span>, past_window=<span class="literal">None</span>, W=<span class="number">128</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    CSA：滑动窗口 + 轻度压缩（m=4）+ 稀疏 Top-K</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- Query 低秩压缩 ---</span></span><br><span class="line">    q_latent = q_norm(q_a_proj(x))</span><br><span class="line">    q = q_b_proj(q_latent)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- KV 投影（两条分支共用输入）---</span></span><br><span class="line">    kv = kv_norm(wkv(x))</span><br><span class="line"></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    <span class="comment"># 分支一：滑动窗口（保留最近 W 个原始 KV）</span></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    window_kv = concat(past_window.kv, kv) <span class="keyword">if</span> past_window <span class="keyword">else</span> kv</span><br><span class="line">    window_kv = keep_last(window_kv, W)            <span class="comment"># 只保留最近 W 个</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    <span class="comment"># 分支二：压缩 + 稀疏选择</span></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    compressed = compressor(kv, m=<span class="number">4</span>, overlap=<span class="literal">True</span>)</span><br><span class="line">    compressed_full = concat(past_kv.compressed, compressed) <span class="keyword">if</span> past_kv <span class="keyword">else</span> compressed</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Lightning Indexer 打分</span></span><br><span class="line">    q_idx = partial_RoPE(index_q_proj(q))</span><br><span class="line">    k_idx = partial_RoPE(index_k_proj(compressed_full))</span><br><span class="line">    w_idx = index_w_proj(q)</span><br><span class="line">    scores = Σ( w_idx · ReLU(q_idx · k_idxᵀ) )</span><br><span class="line">    topk_idx = TopK(scores, k)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># gather 出稀疏压缩块</span></span><br><span class="line">    kv_sparse = gather(compressed_full, topk_idx)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    <span class="comment"># 拼接：窗口 KV + 稀疏压缩 KV</span></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    kv_combined = concat(window_kv, kv_sparse)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    <span class="comment"># MQA 注意力</span></span><br><span class="line">    <span class="comment"># ============================================================</span></span><br><span class="line">    attn = softmax( (q · kv_combinedᵀ) * scale ) · kv_combined</span><br><span class="line">    out = o_proj(attn)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> out, compressed_full, window_kv</span><br></pre></td></tr></table></figure>
@@ -3414,105 +3456,198 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
 <p>基本上就是MLA加了个门控单元。而加入门控后，模型根据当前层的原始输入 x 计算出一个 0~1 之间的门控信号。这个信号相当于一个软开关（Soft Switch）：决定哪些通道的注意力信息应该被保留，哪些应该被抑制。这是一种数据依赖的非线性特征选择。<br>
 图中 KV 侧的 k_rope 标有 False（不应用 RoPE），说明位置信息主要由 Q 侧或外部机制提供。门控机制在这里起到了内容与位置信息的解耦调节器作用。它根据当前的内容状态x，动态决定是否需要采纳带有位置信息的注意力结果，防止位置偏差导致注意力汇聚（Attention Sink）等异常。</p>
 <h1 id="csa2-deepseek-v41-flash"><a class="markdownIt-Anchor" href="#csa2-deepseek-v41-flash"></a> CSA2 · DeepSeek V4.1 Flash</h1>
-<p>假设模型正在处理第 7 个 token。L20 从全局 KV 里选了位置 <code>[0, 5]</code>，到了 L24，用的还是同一份 KV，选中的位置却变成了 <code>[1, 4]</code>。再往下走一层，L25 连位置都沿用了，Attention 的输出还会变吗？</p>
-<p>回到前面 V4 的 CSA。每个 CSA 层都要维护自己的压缩 KV，给压缩后的位置打分，最后读出 Top-K 条 KV。如果相邻几层关注的位置很接近，能不能把这些工作省掉一部分？</p>
 <p><strong>CSA2（Compressed Sparse Attention 2）把“存哪些向量”和“这次读哪几行”分开了。</strong> 多层可以共享一份全局 KV，隔几层换一次读的位置。至于读回来以后各占多大权重，每一层都自己算。</p>
-<p>下面只跟踪这一次 Decode。层号和位置都从 0 开始，第 7 个 token 对应位置 6。为了能手算，把 Top-512 缩成 Top-2，窗口从 128 缩成 2。图中的分数和向量是为讲解构造的，实际配置见<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json#L26-L39">官方推理配置</a>和<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=22">技术报告第 22 页</a>。</p>
-<h2 id="同一个-token为什么在-l2-要等在-l20-却能直接写入"><a class="markdownIt-Anchor" href="#同一个-token为什么在-l2-要等在-l20-却能直接写入"></a> 同一个 token，为什么在 L2 要等，在 L20 却能直接写入？</h2>
-<p>先看图里最右边的位置 6。上半张图里，前面 6 个 token 只留下了 3 条全局 KV。下半张图里，7 个 token 各有一条。到了 L20，名字里还有 Compressed，怎么反而不压缩了？</p>
-<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-cache.svg" alt="CSA2 写缓存。L2 把相邻两个位置合成一条，位置 6 等待位置 7。L20 为位置 6 单独生成一条向量，再分出 Indexer K 和 Main KV。"></p>
-<p><em>图 8　紫色方块是位置编号。上下两排分别取自 L2 和 L20，各自使用本层的输入。</em> <a href="/20260323103553_1895214780/csa2-cache.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=7">模型结构图</a></p>
+<p>层号和位置都从 0 开始。压缩器的例子跟踪一次 Decode，当前处理的是第 7 个 token，对应位置 6。为了能手算，把 Top-512 缩成 Top-2，窗口从 128 缩成 2。图中的分数和向量是为讲解构造的，实际配置见<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json#L26-L39">官方推理配置</a>和<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=22">技术报告第 22 页</a>。</p>
+<p>想看 100 个 token 怎样走过 40 层，可以直接跳到<a href="#csa2-layer-flow">图 9 的逐层数据流</a>。</p>
+<h2 id="40-层里哪些层把两个-token-合成一条-kv"><a class="markdownIt-Anchor" href="#40-层里哪些层把两个-token-合成一条-kv"></a> 40 层里，哪些层把两个 token 合成一条 KV？</h2>
+<p><strong>只有编码器的 L2～L19 使用 2:1 的全局 KV。</strong> L0、L1 只看局部窗口。进入解码器后，L20 为每个 token 单独写一行，L20～L39 共用这张 1:1 的表。各层的滑动窗口独立保存最近 128 个位置，窗口里的 KV 始终一行对应一个 token。</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-layers.svg" alt="V4.1 Flash 的 40 层分工。编码器每六层共享一份全局 KV，解码器二十层共用 L20 的全局 KV，每四层重新选一次行。"></p>
+<p><em>本章总图　每个方块是一层。先从左到右读一排，再看下一排。右边标出各组的缓存或行号来自哪一层。</em> <a href="/20260323103553_1895214780/csa2-layers.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=22">官方分层配置</a></p>
+<p>先看 L2 这一排。L2 写入一份全局 KV，L3～L7 接着读。到了 L8，模型用<strong>本层的输入</strong>另建一份 2:1 的 KV。假设有 100 个 token，L2、L8、L14 各有 50 个 kv cache。经过这三组以后，主干仍然有 100 个位置，L20 也就能为这 100 个位置分别生成 100 行 KV。</p>
+<p>再看 L24 这一排。理解这组层的依赖关系，先问两个问题。</p>
+<ul>
+<li><strong>向量从哪里来？</strong> 顺着右边的连线找，L24 和 L25 都读 L20 的 Main KV。</li>
+<li><strong>行号由谁选？</strong> 看这一排的第一个方块。L24 用自己的查询重选，L25～L27 沿用这批行号。</li>
+</ul>
+<p>这就是三种颜色的区别。绿色 <strong>Full</strong> 写全局缓存并选行，蓝色 <strong>Reindex</strong> 读共享缓存、重新选行，橙色 <strong>Reuse</strong> 连行号也沿用。颜色由层号决定，同一层不会根据这次的输入临时切换模式。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=10">三种模式的定义</a></p>
+<h2 id="同样-8-个-token为什么分别写出-2-4-8-行"><a class="markdownIt-Anchor" href="#同样-8-个-token为什么分别写出-2-4-8-行"></a> 同样 8 个 token，为什么分别写出 2、4、8 行？</h2>
+<p>沿用第 8 章的例子，先假设位置 0～7 都已经到达。看同一个位置 4 在三种压缩器里去了哪里。</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-groups.svg" alt="八个 token 在 V4 CSA 中写出两行，在 CSA2 编码器中写出四行，在解码器中写出八行。V4 的前半投影留给下一组，后半投影用于当前组。"></p>
+<p><em>分组对照图　上排的 A、B 是 V4 投影后向量的前、后各 512 维。两块蓝色区域共同生成一行 KV。中、下两排标出每个位置对应的缓存行号。</em> <a href="/20260323103553_1895214780/csa2-groups.svg">放大看图</a> · <a href="#compressor">第 8 章 Compressor</a></p>
+<p><strong>V4 CSA</strong>　位置 4 的后半 B 和位置 5～7 的后半一起，接到位置 0～3 的前半 A 下面。拼出的 8 行共同生成 <code>KV[1]</code>。位置 4 的前半 A 要等位置 11 到达，才会参与 <code>KV[2]</code>。这也解释了最开始那 4 个 token 的后半去了哪里，位置 3 到达时它们已经生成了 <code>KV[0]</code>。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py#L307-L352">重叠窗口实现</a></p>
+<p><strong>CSA2 Encoder</strong>　位置 4 只和位置 5 组成一组，两条完整的 512 维投影合成 <code>KV[2]</code>。位置 6、7 另起一组。<strong>CSA2 Decoder</strong> 则在 L20 给位置 4 单独留一行 <code>KV[4]</code>，后续层可以单独选中它。</p>
+<table>
+<thead>
+<tr>
+<th>主 Attention 的全局分支</th>
+<th style="text-align:right">V4 CSA</th>
+<th style="text-align:right">CSA2 编码器</th>
+<th style="text-align:right">CSA2 解码器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每新增一条 KV 需要的 token 数</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>每条 KV 最多汇聚几个位置</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>每个位置的 Wkv 输出维度</td>
+<td style="text-align:right">1024</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">512</td>
+</tr>
+<tr>
+<td>相邻两组重叠的位置数</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>压缩器内的 APE</td>
+<td style="text-align:right">有</td>
+<td style="text-align:right">无</td>
+<td style="text-align:right">无</td>
+</tr>
+<tr>
+<td>按位置做门控加权</td>
+<td style="text-align:right">有</td>
+<td style="text-align:right">有</td>
+<td style="text-align:right">无</td>
+</tr>
+<tr>
+<td>同一份全局 KV 供几层使用</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">20</td>
+</tr>
+</tbody>
+</table>
+<p>表中只统计全局 Main KV。这里说的 2:1 和 1:1 都在数<strong>行数</strong>。即使是 1:1，L20 仍要把每个位置的 5120 维输入投影到 512 维。</p>
+<h2 id="encoder-compressor-怎样算出一行-512-维的-kv"><a class="markdownIt-Anchor" href="#encoder-compressor-怎样算出一行-512-维的-kv"></a> Encoder Compressor 怎样算出一行 512 维的 KV？</h2>
+<p>回到第 7 个 token 刚到达的时刻，已经可以看到位置 0～6。先回看最近一对已经写入全局缓存的 token，也就是位置 4、5。</p>
 <p><strong>1　Encoder · L2</strong>　V4 的 CSA 每 4 个 token 产出一条 KV，相邻两组还会共用一部分输入。CSA2 去掉了这段重叠和压缩器里的绝对位置嵌入。在 V4.1 Flash 的编码器里，L2 依次处理 <code>[0, 1]</code>、<code>[2, 3]</code>、<code>[4, 5]</code>，每组单独做加权求和。</p>
 <p>拿位置 4、5 的某一个通道来说，假设投影值是 <code>[2, 6]</code>，门控分数经过 Softmax 得到 <code>[0.25, 0.75]</code>，那么归一化前这个通道就是 <code>2 × 0.25 + 6 × 0.75 = 5</code>。位置 6 的投影值和门控分数先留在压缩器里，等位置 7 到了再合并。<strong>局部窗口已经能看到位置 6</strong>，等的是全局 KV 的写入。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L458-L485">Compressor 实现</a></p>
-<p><strong>2　Decoder · L20</strong>　解码器从编码器最后一层的输出取数据。L20 的压缩比是 1，每个位置单独做一次 Linear 和 RMSNorm。位置 6 的 5120 维输入就这样变成 512 维的 <code>z[6]</code>。这里保留了每个 token 的粒度，省空间靠的是<strong>L20～L39 这 20 层合用一份全局 KV</strong>。</p>
-<p><strong>3　Cache Write</strong>　顺着 <code>z[6]</code> 往下看。同一个位置要写入两张表，后面用它们回答两个问题。</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-compressor.svg" alt="位置 4 和 5 在 L2 经 Wkv 与 Wgate 投影，两个通道分别得到加权和 5 和 3。L20 对两个位置独立做线性投影与归一化，保留两行。"></p>
+<p><em>图 8a　csa2的compressor步骤 左边矩阵每行是一个位置，每列是一个通道，只画前两列。右边两个位置共用 L20 的同一组投影参数。</em> <a href="/20260323103553_1895214780/csa2-compressor.svg">放大看图</a></p>
+<p>看左边的两个矩阵。位置 4、5 各自通过 <code>Wkv</code> 和 <code>Wgate</code>，两路都得到 <code>[2, 512]</code>。门控分数沿着<strong>位置维</strong>做 Softmax，所以要竖着读 Weight。图中直接给出归一化后的示例权重。</p>
 <table>
 <thead>
 <tr>
-<th>位置 6 写到哪里</th>
-<th style="text-align:right">每行多宽</th>
-<th>什么时候读</th>
+<th>通道</th>
+<th style="text-align:right">位置 4 的贡献</th>
+<th style="text-align:right">位置 5 的贡献</th>
+<th style="text-align:right">相加</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Indexer K</td>
-<td style="text-align:right">128 维</td>
-<td>给各个位置打分，决定读哪几行</td>
+<td>第 1 列</td>
+<td style="text-align:right">2 × 0.25 = 0.5</td>
+<td style="text-align:right">6 × 0.75 = 4.5</td>
+<td style="text-align:right"><strong>5</strong></td>
 </tr>
 <tr>
-<td>Main KV</td>
-<td style="text-align:right">512 维</td>
-<td>选好行号后，计算 Attention 和加权求和</td>
+<td>第 2 列</td>
+<td style="text-align:right">8 × 0.50 = 4</td>
+<td style="text-align:right">−2 × 0.50 = −1</td>
+<td style="text-align:right"><strong>3</strong></td>
 </tr>
 </tbody>
 </table>
-<p>V4 的 Indexer 从隐状态另做一次压缩。CSA2 直接从<strong>旋转前</strong>的 <code>z[6]</code> 投影出 Indexer K。两路各自对末尾 64 维做 RoPE，再做 FP4 量化。这样每条索引键和它指向的 Main KV 天然一一对应。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=10">两代压缩器的变化</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L536-L549">生成 Indexer K</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L740-L764">写入 Main KV</a></p>
-<h2 id="l20-只选了-0-和-5l24-为什么还能选到-1-和-4"><a class="markdownIt-Anchor" href="#l20-只选了-0-和-5l24-为什么还能选到-1-和-4"></a> L20 只选了 0 和 5，L24 为什么还能选到 1 和 4？</h2>
-<p>关键在图中两种颜色。绿色是 L20 自己要读的两个位置，蓝色是留给后面几层重新选择的范围。看位置 1，它在 L20 只得了 1 分，却跟着旁边的 9 分一起进了候选池。</p>
-<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-index.svg" alt="L20 按位置选出 0 和 5，同时按块保留 0、1、4、5、6。L24 使用自己的 Indexer Q 在候选池内重选，位置 2 虽有 10 分仍被屏蔽。"></p>
-<p><em>图 9　每列始终对应同一个位置。为了看清筛选过程，把每块 8 个位置缩成 2 个，最多保留 3 块。图中按参考代码画出屏蔽前的分数。</em> <a href="/20260323103553_1895214780/csa2-index.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=11">论文原图</a></p>
-<p><strong>4　Full · L20</strong>　Full 指的是这一层既写缓存，又自己选行。真实的 Indexer 有 32 个查询头，每个头拿自己的 128 维 Q 和同一行 Indexer K 做点积，再经过 ReLU，最后按头加权求和。为了把每个分数都算出来，这里只留一个头、两个维度，把缩放和头权重合起来设成 1。</p>
-<p>L20 的 Indexer Q 是 <code>[1, 0]</code>，恰好只看每个键的第一个数。比如位置 5 的键是 <code>[8, 3]</code>，得分就是 <code>1 × 8 + 0 × 3 = 8</code>。七个分数依次为 <code>[9, 1, 6, 2, 7, 8, 4]</code>，最高的两个是 9 和 8，所以 L20 读的是 <strong>Main KV 的第 0、5 行</strong>。L21～L23 直接沿用这两个行号。</p>
-<p><strong>5　Block Max</strong>　同一排分数再用一次。每两个位置取最大值，四块分别得到 <code>[9, 6, 8, 4]</code>。按分数排，最后一块本来会落选。但最新的块只填了位置 6，<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L584-L611">参考代码</a>会把最新可见块的分数临时设成正无穷，保证它占一个名额。</p>
-<p>另外两个名额归 9 分和 8 分的块。把这三块展开，候选池就是 <strong><code>[0, 1, 4, 5, 6]</code></strong>。位置 1 和 4 虽然没进 L20 的 Top-2，却分别和位置 0、5 在同一块，因而保留了被后续层选中的机会。</p>
-<p><strong>6　Reindex · L24</strong>　Indexer K 仍然读 L20 的缓存。换成本层的 Indexer Q <code>[0, 1]</code>，现在看的是每个键的第二个数。位置 1 从 1 分变成 9 分，位置 4 从 7 分变成 8 分。</p>
-<p>再看红色的 <strong>位置 2</strong>。它能拿到全场最高的 10 分，可它所在的块已经被 L20 淘汰。屏蔽掉位置 2、3 后，L24 最终选中 <strong><code>[1, 4]</code></strong>。这就是分层筛选的取舍。后面的层有机会改变选择，但只能在 L20 留下的范围里选。</p>
-<h2 id="l25-连行号都沿用了输出还会变吗"><a class="markdownIt-Anchor" href="#l25-连行号都沿用了输出还会变吗"></a> L25 连行号都沿用了，输出还会变吗？</h2>
-<p>会。上一步的 9 分和 8 分只用来选行。以 L24 为例，同一个 1280 维的低秩向量经过两组不同的投影，得到两套 Q。Indexer 的 <code>32 × 128</code> 用来选行，主 Attention 的 <code>64 × 512</code> 用来算权重。L25 省掉了第一套 Q，第二套还要用自己的输入重新算。</p>
-<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-attention.svg" alt="L24 和 L25 沿用相同的全局行号。为了单独观察 Q 的作用，令两层的局部 KV 也取相同的数值。换一个主查询，输出从第一维转到第二维。"></p>
-<p><em>图 10　橙色来自每层自己的滑动窗口，蓝色来自 L20。这里特意让两个窗口的数值相同，只改变主 Q。小数保留四位。</em> <a href="/20260323103553_1895214780/csa2-attention.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L766-L791">Attention.forward</a></p>
-<p><strong>7　Gather</strong>　窗口大小是 2，当前位置是 6，最近两条就是 <code>W[5]</code>、<code>W[6]</code>。再用 L24 的 Top-2 读出 <code>G[1]</code>、<code>G[4]</code>。四条向量一起送进同一次 Sparse Attention。图中用的是逻辑位置，代码里还要换算成缓存下标。</p>
-<p>比如 Decode 时，窗口是一个环形缓冲区，位置 5、6 分别落在槽位 <code>5 % 2 = 1</code>、<code>6 % 2 = 0</code>。全局 KV 接在两个窗口槽位之后，所以全局行号 1、4 要各加 2。最终传给内核的下标是 <strong><code>[1, 0, 3, 6]</code></strong>。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L409-L426">窗口下标</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L578-L581">全局下标偏移</a></p>
-<p><strong>8　Sparse Attention</strong>　先看左边 L24。把缩放并入主 Q，得到 <code>[1, 0]</code>。它和四条 KV 点积，得到 <code>[−1, 0, 1, 0]</code>。这个头还有一个可学习的 Attention Sink，假设它的 logit 是 0，那么 Softmax 的分母就是 <code>exp(−1) + 1 + exp(1) + 1 + 1 ≈ 6.0862</code>。最后那个 1 来自 Sink，只进分母，所以图中四个权重之和小于 1。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/kernel.py#L358-L386">内核里的点积、累加和 Sink</a></p>
-<p><strong>9　Weighted Sum · L25 Reuse</strong>　L24 把同一批 KV 当作 V 加权求和。第一维是 <code>−0.0604 + 0.4466 = 0.3862</code>，第二维是 <code>−0.1643 + 0.1643 = 0</code>。右边 L25 跳过了整个 Indexer，沿用 L24 的行号。只把缩放后的主 Q 换成 <code>[0, 1]</code>，权重最大的一行就从 <code>G[1]</code> 换成了 <code>G[4]</code>，这个头的输出也变成 <strong><code>[0, 0.3862]</code></strong>。</p>
-<p>图画到单个头的加权和为止。实际模型的 64 个头各自算出 512 维结果，再做逆向 RoPE、分组投影和输出投影。下一个 token 到来时，L20 会为新的查询重新选择位置。</p>
-<h2 id="上下文长到-100-万个-token哪一步还要全扫"><a class="markdownIt-Anchor" href="#上下文长到-100-万个-token哪一步还要全扫"></a> 上下文长到 100 万个 token，哪一步还要全扫？</h2>
-<p>把例子放回 <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json#L25-L52">40 层主干</a>。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/config.json#L34">V4 Flash</a> 在前两层之后交替使用 CSA 和 HCA。V4.1 Flash 把这部分统一成了 CSA2。顺着表格数一遍，主干里有 <strong>4 层负责写全局 KV，8 层负责选 Top-K，40 层都算自己的 Attention</strong>。</p>
-<table>
-<thead>
-<tr>
-<th>层号</th>
-<th>全局 KV 来源</th>
-<th>谁来选 Top-512</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>L0～1</td>
-<td>只有局部窗口</td>
-<td>无</td>
-</tr>
-<tr>
-<td>L2～19</td>
-<td>L2、8、14 各写一份，2 合 1</td>
-<td>每组 1 层 Full，接 5 层 Reuse</td>
-</tr>
-<tr>
-<td>L20～23</td>
-<td>L20 写一份，每个 token 一行</td>
-<td>L20 Full，接 3 层 Reuse</td>
-</tr>
-<tr>
-<td>L24～39</td>
-<td>继续读 L20</td>
-<td>L24、28、32、36 做 Reindex，各接 3 层 Reuse</td>
-</tr>
-</tbody>
-</table>
-<p>假设当前可见 <strong>1,000,000</strong> 个位置，只看这次 Decode 经过的 20 个解码器层。</p>
-<ul>
-<li><strong>存多少行？</strong> L20 为解码器维护 100 万行 Main KV 和对应的 Indexer K。每层还各自保留最近 128 条 SWA KV。</li>
-<li><strong>打多少分？</strong> L20 的 Indexer 仍要扫过 100 万个位置。按<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=12">论文的分层索引算法</a>，后面 4 个 Reindex 层各自最多看 <code>2,048 × 8 = 16,384</code> 个位置，其余 15 层跳过 Indexer。</li>
-<li><strong>主 Attention 读多少条？</strong> 每层最多选 512 条全局 KV，加上 128 条局部 KV，共 640 条。两路可能覆盖同一个 token，比如例子中 L20 的位置 5。它们来自不同投影，都会参与计算。</li>
-</ul>
-<p>这里有个容易影响性能估算的实现细节。打开<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L551-L581">官方参考代码</a>，可以看到它先对全部可见的 Indexer K 做点积，再用候选掩码把池外分数置为负无穷。图 9 里位置 2 的 10 分就是这样算出来的。要把 Reindex 的打分量也限制在 16,384 个位置以内，内核需要在点积前就按候选块读取 K。</p>
+<p>第一列更偏向位置 5，第二列给两个位置分配了同样的权重。每列的两个权重加起来都是 1。把全部 512 列算完，才对这一整行做 RMSNorm，得到 <code>z[2]</code>。仅凭这两列还算不出归一化后的完整向量。</p>
+<p>如果 Prefill 在位置 6 结束，下一步 Decode 才送来位置 7，compressor把位置 6 的投影和分数留在 <code>kv_state</code> 和 <code>score_state</code> 中。位置 7 到达后补齐这一对，写入第 3 号槽位，用这一组的起点 6 做 RoPE。这样跨过 Prefill 和 Decode 的边界，配对仍然是 <code>[6, 7]</code>。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L464-L485">未满一组时的处理</a></p>
 <details>
-<summary>展开看图 8～10 对应的单步 Decode 伪代码</summary>
-<p>下面跟踪 L20～L39。省略量化、位置编码和张量并行，窗口与全局 KV 分开取行，行号沿用图中的逻辑位置。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> layer <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">20</span>, <span class="number">40</span>):</span><br><span class="line">    x = attention_input(layer)</span><br><span class="line">    q, window = local_q_and_window(x, layer)  <span class="comment"># 每层都更新</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> layer == <span class="number">20</span>:                           <span class="comment"># ②③ Full</span></span><br><span class="line">        z = rms_norm(kv_proj(x))</span><br><span class="line">        index_k.append(key_proj_and_norm(z))</span><br><span class="line">        main_kv.append(z)</span><br><span class="line">        scores = index_score(x, index_k)      <span class="comment"># ④ 全部可见位置</span></span><br><span class="line">        ids = topk_positions(scores, k=<span class="number">512</span>)</span><br><span class="line">        pool = select_blocks(scores, size=<span class="number">8</span>,  <span class="comment"># ⑤ 按块取最大值</span></span><br><span class="line">                             keep=<span class="number">2048</span>, pin_last=<span class="literal">True</span>)</span><br><span class="line">    <span class="keyword">elif</span> layer <span class="keyword">in</span> (<span class="number">24</span>, <span class="number">28</span>, <span class="number">32</span>, <span class="number">36</span>):           <span class="comment"># ⑥ Reindex</span></span><br><span class="line">        scores = index_score(x, index_k)</span><br><span class="line">        ids = topk_positions(mask_outside(scores, pool), k=<span class="number">512</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Reuse 层直接使用最近一次选出的 ids</span></span><br><span class="line">    kv = concat(window, main_kv[ids])         <span class="comment"># ⑦ Gather</span></span><br><span class="line">    logits = q @ kv.T / sqrt(head_dim)        <span class="comment"># ⑧ 每个头独立计算</span></span><br><span class="line">    p = softmax(append(logits, sink[layer]))[:-<span class="number">1</span>]</span><br><span class="line">    out = output_proj(p @ kv)                 <span class="comment"># ⑨ 加权求和后投影</span></span><br><span class="line">    advance_block(out)</span><br></pre></td></tr></table></figure>
+<summary>展开看图 8a 的两种 Compressor 伪代码</summary>
+<p>下面只跟踪负责写全局 KV 的层。每个请求、每个写入层都维护自己的状态。返回值依次是缓存行号、RoPE 位置和旋转前的向量。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">compress_step</span>(<span class="params">x, t, ratio, state</span>):</span><br><span class="line">    <span class="keyword">if</span> ratio == <span class="number">1</span>:                       <span class="comment"># L20</span></span><br><span class="line">        <span class="keyword">return</span> t, t, rms_norm(wkv(x))</span><br><span class="line"></span><br><span class="line">    i = t % <span class="number">2</span>                            <span class="comment"># L2、L8、L14</span></span><br><span class="line">    state.kv[i] = wkv(x.<span class="built_in">float</span>())         <span class="comment"># [512]</span></span><br><span class="line">    state.score[i] = wgate(x.<span class="built_in">float</span>())    <span class="comment"># [512]</span></span><br><span class="line">    <span class="keyword">if</span> i == <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span>                      <span class="comment"># 等另一半，窗口照常更新</span></span><br><span class="line"></span><br><span class="line">    weight = softmax(state.score, dim=<span class="number">0</span>) <span class="comment"># [2, 512]</span></span><br><span class="line">    z = (state.kv * weight).<span class="built_in">sum</span>(dim=<span class="number">0</span>)   <span class="comment"># [512]</span></span><br><span class="line">    <span class="keyword">return</span> t // <span class="number">2</span>, t - <span class="number">1</span>, rms_norm(z.to(x.dtype))</span><br></pre></td></tr></table></figure>
 </details>
-
+<p><span id="100-个-token-怎样走过-40-层"></span><br>
+<span id="csa2-layer-flow"></span></p>
+<h2 id="full-reindex-reuse-分别复用什么"><a class="markdownIt-Anchor" href="#full-reindex-reuse-分别复用什么"></a> Full、Reindex、Reuse 分别复用什么？</h2>
+<p><strong>Indexer 选出行号，Selection 按行号取出向量，Core Attention 决定这些向量各占多大权重。</strong> 看图 9 时，先找每列的 Selection。它的两个输入分别是存放全局向量的表（Main KV）和本次要读的行号（Top-K Indices）。三种模式的区别在于，谁写表，谁选行。</p>
+<p>只看 100 个 token 中最后一个位置的查询。为方便比较，假设每次只选两行。</p>
+<ul>
+<li><strong>Full Mode（L20）</strong>　自己写表，自己选行。L20 为每个位置生成一条 512 维的 Main KV，并从旋转前的向量投影出 128 维的 Indexer K。Indexer 用本层的 Indexer Q 和这些键计算分数，选出第 8、11 行。</li>
+<li><strong>Reindex Mode（L24）</strong>　共用表，重新选行。L24 读取 L20 的 Main KV 和 Indexer K，用自己的 Indexer Q 在候选范围内重新计算分数。这次选中第 8、42 行。</li>
+<li><strong>Reuse Mode（L25）</strong>　表和行号都沿用。L25 跳过 Indexer，直接拿 L24 选出的行号，到 L20 的 Main KV 里读第 8、42 行。</li>
+</ul>
+<p>图中用 <strong>Top-2</strong> 演示行号的变化。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json#L26-L39">实际配置为 Top-512</a>，在这个长度下会选中全部 100 行。<a href="/20260323103553_1895214780/csa2-layer-flow.svg">放大看图</a></p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-layer-flow.svg" alt="图 9。L20、L24、L25 三列分别展示 Full、Reindex、Reuse。L20 写入共享缓存，L24 重新选行，L25 直接用 L24 的行号读取 L20 的 Main KV。三层都用自己的 Main Q 和 SWA KV 计算注意力。"></p>
+<p><em>图 9　每列从下往上读。对比中间和右边两列，L25 省掉了 Indexer，保留了 Selection 和 Core Attention。</em> <a href="/20260323103553_1895214780/csa2-layer-flow.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=10">改绘自 DeepSeek V4.1 技术报告 Figure 4，第 10 页</a></p>
+<ol>
+<li>Full Mode<br>
+完全执行本层的 CSA2 计算流程。</li>
+</ol>
+<ul>
+<li>计算 Main KV，写入全局 KV Cache。</li>
+<li>计算 Indexer K、Indexer Q。</li>
+<li>计算 Index Score，得到 Top-K Indices。</li>
+<li>根据行号读取 Main KV，计算 Attention。</li>
+</ul>
+<ol start="2">
+<li>Reindex Mode<br>
+复用最近一个 Full 层的 Main KV 和 Indexer K。</li>
+</ol>
+<ul>
+<li>重新计算本层的 Indexer Q。</li>
+<li>重新计算 Index Score，得到新的 Top-K Indices。</li>
+<li>根据新的行号读取共享的 Main KV，计算 Attention。</li>
+</ul>
+<ol start="3">
+<li>Reuse Mode<br>
+复用最近一个 Full 层的 Main KV，以及最近一个 Full 或 Reindex 层的 Top-K Indices。</li>
+</ol>
+<ul>
+<li>不计算 Indexer Q。</li>
+<li>不读取 Indexer K。</li>
+<li>不计算 Index Score。</li>
+<li>直接根据已有的 Top-K Indices 读取 Main KV，计算 Attention。</li>
+</ul>
+<p><strong>只有 Full 层能够生成并写入全局 Main KV 和 Indexer K。</strong></p>
+<details>
+<summary>100 个 token 怎样走过 40 层？</summary>
+<p>按参考实现做一次文本 Prefill，100 个位置依次经过全部 40 层。每层接收上一层的主干输出，经过 Attention 和 MoE，再把 100 个位置传给下一层。压缩只改变全局缓存的行数。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">层</th>
+<th style="text-align:left">每组的模式</th>
+<th style="text-align:left">这 100 个位置写出多少行全局 Main KV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">L0～L1</td>
+<td style="text-align:left">仅 SWA</td>
+<td style="text-align:left">不写全局缓存</td>
+</tr>
+<tr>
+<td style="text-align:left">L2～L19</td>
+<td style="text-align:left">1 层 Full，随后 5 层 Reuse，共 3 组</td>
+<td style="text-align:left">L2、L8、L14 各从本层输入生成 50 行</td>
+</tr>
+<tr>
+<td style="text-align:left">L20～L23</td>
+<td style="text-align:left">1 层 Full，随后 3 层 Reuse</td>
+<td style="text-align:left">L20 从 L19 的 100 个输出生成 100 行</td>
+</tr>
+<tr>
+<td style="text-align:left">L24～L39</td>
+<td style="text-align:left">1 层 Reindex，随后 3 层 Reuse，共 4 组</td>
+<td style="text-align:left">沿用 L20 的 100 行，L24、L28、L32、L36 各自重新选行</td>
+</tr>
+</tbody>
+</table>
+<p>例如 L24 的主干输入来自 L23，L25 的来自 L24。它们都读 L20 的全局缓存，各自的 Main Q 和 SWA KV 仍从本层输入生成。L1、L14 在 Attention 前还有 Engram，L37～L39 的输入另供 DSpark 使用。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L1252-L1275">逐层前向</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L970-L996">单层结构</a></p>
+</details>
       
     </div>
 
@@ -3913,6 +4048,18 @@ darkmode.showWidget();
       </div>
     </footer>
   </div>
+
+  <dialog class="image-viewer" aria-label="大图预览">
+    <div class="image-viewer-tools">
+      <button type="button" class="image-viewer-zoom">放大</button>
+      <button type="button" class="image-viewer-close" aria-label="关闭大图" title="关闭大图 (Esc)" autofocus>
+        <span aria-hidden="true">×</span>关闭
+      </button>
+    </div>
+    <div class="image-viewer-content" tabindex="0">
+      <img alt="文章插图">
+    </div>
+  </dialog>
 
   
   <script src="/lib/anime.min.js"></script>

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1124" height="760" viewBox="0 0 1124 760" role="img" aria-labelledby="title desc">
+  <title id="title">CSA2 的三种模式：Full、Reindex、Reuse</title>
+  <desc id="desc">参照 DeepSeek V4.1 技术报告 Figure 4。三列从下往上读。L20 生成 Main KV 和 Indexer K，使用本层 Indexer Q 选行。L24 读取这两份缓存，使用新的 Indexer Q 重新选行。L25 读取 L20 的 Main KV 和 L24 的行号，跳过 Indexer。每层都用自己的 Main Q 和 SWA KV 计算注意力。图中用两个行号演示 Top-K。</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; fill:#202322; font:19px Arial,"PingFang SC","Microsoft YaHei",sans-serif }
+      .mode { font-size:24px; font-weight:700 }
+      .layer,.bold { font-weight:700 }
+      .port { font-size:17px; font-weight:600 }
+      .legend,.note { font-size:18px }
+      .note { fill:#454a4b }
+      .row { font:600 17px Menlo,Consolas,monospace }
+      rect { fill:#fff; stroke:#414644; stroke-width:1.4 }
+      .panel { fill:#faf9f5; stroke:#a6aaa6; stroke-width:1.3 }
+      .cache { fill:#fffbef; stroke:#a08b54; stroke-width:1.4 }
+      .local { fill:#d9efd1 }
+      .shared { fill:#fff1b8 }
+      .reuse { fill:#ffdfd4 }
+      .rule { fill:none; stroke:#c8c9c4; stroke-width:1.2 }
+      .wire { stroke:#222924; stroke-width:1.7; fill:none }
+      .arrow,.indices { fill:none; stroke:#222924; stroke-width:1.7; stroke-linejoin:round; marker-end:url(#a) }
+      .indices { stroke-dasharray:5 3 }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#222924"/>
+    </marker>
+  </defs>
+  <rect width="1124" height="760" style="stroke:none;fill:white"/>
+  <g id="legend">
+    <rect x="16" y="15" width="26" height="19" rx="4"/>
+    <text x="53" y="31" class="legend" style="text-anchor:start">每层独立计算</text>
+    <rect x="226" y="15" width="26" height="19" rx="4" class="local"/>
+    <text x="263" y="31" class="legend" style="text-anchor:start">本层新生成</text>
+    <rect x="417" y="15" width="26" height="19" rx="4" class="shared"/>
+    <text x="454" y="31" class="legend" style="text-anchor:start">来自 L20 的共享缓存</text>
+    <rect x="697" y="15" width="26" height="19" rx="4" class="reuse"/>
+    <text x="734" y="31" class="legend" style="text-anchor:start">沿用 L24 的行号</text>
+    <path d="M939 25h49" class="indices"/>
+    <text x="1001" y="31" class="legend" style="text-anchor:start">传递行号</text>
+  </g>
+  <g id="full-mode" transform="translate(12 0)">
+    <rect x="0" y="54" width="356" height="537" rx="13" class="panel"/>
+    <text x="178" y="89" class="mode">Full Mode  ·  L20</text>
+    <path d="M16 106H340" class="rule"/>
+    <rect x="12" y="123" width="191" height="39" rx="7"/>
+    <text x="107.5" y="148.5" class="bold">Attention Output</text>
+    <path d="M107 187V163" class="arrow"/>
+    <rect x="12" y="187" width="191" height="42" rx="7"/>
+    <text x="107.5" y="214.0" class="bold">Core Attention</text>
+    <path d="M40 520V230" class="arrow"/>
+    <path d="M156 253V230" class="arrow"/>
+    <rect x="75" y="253" width="175" height="42" rx="7"/>
+    <text x="162.5" y="280.0">Concatenation</text>
+    <path d="M109 520V296" class="arrow"/>
+    <path d="M199 319V296" class="arrow"/>
+    <rect x="135" y="319" width="209" height="42" rx="7"/>
+    <text x="239.5" y="346.0" class="bold">Selected Main KV</text>
+    <path d="M182 385V362" class="arrow"/>
+    <rect x="129" y="385" width="107" height="42" rx="7"/>
+    <text x="182.5" y="412.0">Selection</text>
+    <rect x="10" y="520" width="60" height="55" rx="7"/>
+    <text x="40.0" y="543.0" class="port">Main</text>
+    <text x="40.0" y="564.0" class="port">Q</text>
+    <rect x="78" y="520" width="62" height="55" rx="7"/>
+    <text x="109.0" y="543.0" class="port">SWA</text>
+    <text x="109.0" y="564.0" class="port">KV</text>
+    <rect x="258" y="370" width="87" height="72" rx="7" class="local"/>
+    <text x="301.5" y="391.0" class="port">Top-K</text>
+    <text x="301.5" y="412.0" class="port">Indices</text>
+    <text x="301.5" y="433.0" class="row">[8, 11]</text>
+    <path d="M258 406H237" class="indices"/>
+    <rect x="214" y="459" width="131" height="41" rx="7"/>
+    <text x="279.5" y="485.5" class="bold">Indexer</text>
+    <path d="M301 459V443" class="arrow"/>
+    <rect x="282" y="520" width="67" height="55" rx="7" class="local"/>
+    <text x="315.5" y="543.0" class="port">Indexer</text>
+    <text x="315.5" y="564.0" class="port">Q</text>
+    <path d="M315 520V501" class="arrow"/>
+    <rect x="148" y="520" width="58" height="55" rx="7" class="local"/>
+    <text x="177.0" y="543.0" class="port">Main</text>
+    <text x="177.0" y="564.0" class="port">KV</text>
+    <path d="M177 520V428" class="arrow"/>
+    <rect x="212" y="520" width="66" height="55" rx="7" class="local"/>
+    <text x="245.0" y="543.0" class="port">Indexer</text>
+    <text x="245.0" y="564.0" class="port">K</text>
+    <path d="M245 520V501" class="arrow"/>
+  </g>
+  <g id="reindex-mode" transform="translate(384 0)">
+    <rect x="0" y="54" width="356" height="537" rx="13" class="panel"/>
+    <text x="178" y="89" class="mode">Reindex Mode  ·  L24</text>
+    <path d="M16 106H340" class="rule"/>
+    <rect x="12" y="123" width="191" height="39" rx="7"/>
+    <text x="107.5" y="148.5" class="bold">Attention Output</text>
+    <path d="M107 187V163" class="arrow"/>
+    <rect x="12" y="187" width="191" height="42" rx="7"/>
+    <text x="107.5" y="214.0" class="bold">Core Attention</text>
+    <path d="M40 520V230" class="arrow"/>
+    <path d="M156 253V230" class="arrow"/>
+    <rect x="75" y="253" width="175" height="42" rx="7"/>
+    <text x="162.5" y="280.0">Concatenation</text>
+    <path d="M109 520V296" class="arrow"/>
+    <path d="M199 319V296" class="arrow"/>
+    <rect x="135" y="319" width="209" height="42" rx="7"/>
+    <text x="239.5" y="346.0" class="bold">Selected Main KV</text>
+    <path d="M182 385V362" class="arrow"/>
+    <rect x="129" y="385" width="107" height="42" rx="7"/>
+    <text x="182.5" y="412.0">Selection</text>
+    <rect x="10" y="520" width="60" height="55" rx="7"/>
+    <text x="40.0" y="543.0" class="port">Main</text>
+    <text x="40.0" y="564.0" class="port">Q</text>
+    <rect x="78" y="520" width="62" height="55" rx="7"/>
+    <text x="109.0" y="543.0" class="port">SWA</text>
+    <text x="109.0" y="564.0" class="port">KV</text>
+    <rect x="258" y="370" width="87" height="72" rx="7" class="local"/>
+    <text x="301.5" y="391.0" class="port">Top-K</text>
+    <text x="301.5" y="412.0" class="port">Indices</text>
+    <text x="301.5" y="433.0" class="row">[8, 42]</text>
+    <path d="M258 406H237" class="indices"/>
+    <rect x="214" y="459" width="131" height="41" rx="7"/>
+    <text x="279.5" y="485.5" class="bold">Indexer</text>
+    <path d="M301 459V443" class="arrow"/>
+    <rect x="282" y="520" width="67" height="55" rx="7" class="local"/>
+    <text x="315.5" y="543.0" class="port">Indexer</text>
+    <text x="315.5" y="564.0" class="port">Q</text>
+    <path d="M315 520V501" class="arrow"/>
+    <path d="M177 683V428" class="arrow"/>
+    <path d="M245 621V501" class="arrow"/>
+  </g>
+  <g id="reuse-mode" transform="translate(756 0)">
+    <rect x="0" y="54" width="356" height="537" rx="13" class="panel"/>
+    <text x="178" y="89" class="mode">Reuse Mode  ·  L25</text>
+    <path d="M16 106H340" class="rule"/>
+    <rect x="12" y="123" width="191" height="39" rx="7"/>
+    <text x="107.5" y="148.5" class="bold">Attention Output</text>
+    <path d="M107 187V163" class="arrow"/>
+    <rect x="12" y="187" width="191" height="42" rx="7"/>
+    <text x="107.5" y="214.0" class="bold">Core Attention</text>
+    <path d="M40 520V230" class="arrow"/>
+    <path d="M156 253V230" class="arrow"/>
+    <rect x="75" y="253" width="175" height="42" rx="7"/>
+    <text x="162.5" y="280.0">Concatenation</text>
+    <path d="M109 520V296" class="arrow"/>
+    <path d="M199 319V296" class="arrow"/>
+    <rect x="135" y="319" width="209" height="42" rx="7"/>
+    <text x="239.5" y="346.0" class="bold">Selected Main KV</text>
+    <path d="M182 385V362" class="arrow"/>
+    <rect x="129" y="385" width="107" height="42" rx="7"/>
+    <text x="182.5" y="412.0">Selection</text>
+    <rect x="10" y="520" width="60" height="55" rx="7"/>
+    <text x="40.0" y="543.0" class="port">Main</text>
+    <text x="40.0" y="564.0" class="port">Q</text>
+    <rect x="78" y="520" width="62" height="55" rx="7"/>
+    <text x="109.0" y="543.0" class="port">SWA</text>
+    <text x="109.0" y="564.0" class="port">KV</text>
+    <path d="M177 683V428" class="arrow"/>
+    <path d="M291 624V406H237" class="indices"/>
+    <text x="235" y="472" class="note">Skip</text>
+    <text x="235" y="494" class="note">Indexer</text>
+  </g>
+  <g id="shared-kv-cache">
+    <rect x="12" y="608" width="958" height="133" rx="12" class="cache"/>
+    <text x="33" y="648" class="mode" style="text-anchor:start">Shared KV Cache</text>
+    <text x="33" y="681" class="bold" style="text-anchor:start">L20 写入，L20–39 共用</text>
+    <text x="33" y="714" class="note" style="text-anchor:start">示例取 Top-2。每个行号对应一条 Main KV。</text>
+    <rect x="596" y="621" width="303" height="43" rx="7" class="shared"/>
+    <text x="747.5" y="648.5" class="bold">Indexer K   ·   128 维 / 行</text>
+    <rect x="524" y="683" width="438" height="43" rx="7" class="shared"/>
+    <text x="743.0" y="710.5" class="bold">Main KV   ·   512 维 / 行</text>
+    <path d="M561 683V608" class="wire"/>
+    <path d="M629 621V608" class="wire"/>
+    <path d="M933 683V608" class="wire"/>
+  </g>
+  <g id="reused-row-ids">
+    <rect x="984" y="624" width="128" height="102" rx="7" class="reuse"/>
+    <text x="1048.0" y="649.5" class="bold">Top-K</text>
+    <text x="1048.0" y="670.5" class="bold">Indices</text>
+    <text x="1048.0" y="691.5" class="row">[8, 42]</text>
+    <text x="1048.0" y="712.5" class="note">from L24</text>
+  </g>
+</svg>

@@ -37,9 +37,59 @@ NexT.boot.registerThemeReveal = function() {
   }, true);
 };
 
+NexT.boot.registerImageViewer = function() {
+  const viewer = document.querySelector('.image-viewer');
+  if (!viewer || !viewer.showModal) return;
+
+  const content = viewer.querySelector('.image-viewer-content');
+  const image = content.querySelector('img');
+  const zoom = viewer.querySelector('.image-viewer-zoom');
+  const close = viewer.querySelector('.image-viewer-close');
+
+  // Capture before PJAX handles the link, including links in newly loaded posts.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey) return;
+    const link = event.target.closest('.post-body a[href]');
+    if (!link || link.hasAttribute('download')) return;
+    const matchesImage = img => img.src === link.href || img.dataset.original === link.getAttribute('href');
+    const thumbnail = link.querySelector('img');
+    if (link.textContent.trim() !== '放大看图' && !(thumbnail && matchesImage(thumbnail))) return;
+
+    event.preventDefault();
+    const original = thumbnail || [...link.closest('.post-body').querySelectorAll('img')].find(matchesImage);
+    image.alt = (original && original.alt) || '文章插图';
+    image.src = link.href;
+    document.documentElement.classList.add('image-viewer-open');
+    viewer.showModal();
+    content.scrollTo(0, 0);
+  }, true);
+
+  zoom.addEventListener('click', () => {
+    const center = (content.scrollTop + content.clientHeight / 2) / content.scrollHeight;
+    const enlarged = image.classList.toggle('enlarged');
+    zoom.textContent = enlarged ? '适应宽度' : '放大';
+    content.scrollTop = center * content.scrollHeight - content.clientHeight / 2;
+    content.scrollLeft = (content.scrollWidth - content.clientWidth) / 2;
+  });
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (!event.target.closest('button, img')) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    if (viewer.open) return;
+    document.documentElement.classList.remove('image-viewer-open');
+    image.removeAttribute('src');
+    image.classList.remove('enlarged');
+    zoom.textContent = '放大';
+  });
+  window.addEventListener('pjax:send', () => viewer.close());
+};
+
 NexT.boot.registerEvents = function() {
 
   NexT.boot.registerThemeReveal();
+  NexT.boot.registerImageViewer();
   NexT.utils.registerScrollPercent();
   NexT.utils.registerCanIUseTag();
 

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 820 778" width="820" height="778" role="img" aria-labelledby="title desc">
+  <title id="title">同一对位置 4 和 5，在两种 Compressor 里变成几行？</title>
+  <desc id="desc">左边取 L2 的两个位置，先按通道在两个位置间做 Softmax，把投影值合成一行，再归一化。右边取 L20 各自的隐状态，不经过门控，每个位置直接投影归一化。两侧都显示真实形状，左侧的数值只画两个通道。</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; font:18px Arial,"PingFang SC","Microsoft YaHei",sans-serif; fill:#151515 }
+      .num { font:bold 15px Arial,sans-serif }
+      .val { font:16px Menlo,Consolas,monospace }
+      .note { font-size:16px; fill:#393939 }
+      .paper { fill:#f5f5f5; stroke:#171717; stroke-width:1.25 }
+      .token { fill:#e4d7e9; stroke:#9969ac; stroke-width:1.1 }
+      .window { fill:none; stroke:#292929; stroke-width:1; stroke-dasharray:4 4 }
+      .op { stroke:#111; stroke-width:1.45; stroke-linejoin:round }
+      .peach { fill:#ffe8d0 }
+      .lilac { fill:#e4d9e9 }
+      .green { fill:#d9ead7 }
+      .blue { fill:#dce9fa }
+      .link,.wire { fill:none; stroke:#171717; stroke-width:1.55; stroke-linejoin:round }
+      .link { marker-end:url(#arrow) }
+      .red { fill:#f9d7d5 }
+      .plain { fill:white }
+      .hi { font-weight:bold }
+      .fade { fill:#777 }
+      .gap { fill:#fff; stroke:#737373; stroke-dasharray:5 4; stroke-width:1.2 }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.3" markerHeight="6.3" orient="auto">
+      <path d="M0 0 10 5 0 10 2.8 5Z" fill="#171717"/>
+    </marker>
+    <circle id="badge" r="13" fill="#fff" stroke="#161616" stroke-width="1.2"/>
+  </defs>
+  <rect width="820" height="778" fill="#fff"/>
+  <rect x="14" y="12" width="390" height="748" rx="12" class="paper"/>
+  <text x="209" y="49" class="hi">L2  ·  Encoder  ·  2 : 1</text>
+  <rect x="56" y="73" width="306" height="60" rx="6" class="op lilac"/>
+  <text x="209" y="99" class="hi">x[4]   ·   x[5]</text>
+  <text x="209" y="121" class="val">[2, 5120]</text>
+  <rect x="416" y="12" width="390" height="748" rx="12" class="paper"/>
+  <text x="611" y="49" class="hi">L20  ·  Decoder  ·  1 : 1</text>
+  <rect x="458" y="73" width="306" height="60" rx="6" class="op lilac"/>
+  <text x="611" y="99" class="hi">x[4]   ·   x[5]</text>
+  <text x="611" y="121" class="val">[2, 5120]</text>
+  <use xlink:href="#badge" x="42" y="43"/>
+  <text x="42" y="48" class="num">1</text>
+  <use xlink:href="#badge" x="444" y="43"/>
+  <text x="444" y="48" class="num">2</text>
+  <g id="pair-pooling">
+  <path class="wire" d="M209 133V155"/>
+  <path class="link" d="M209 155H115V179"/>
+  <path class="link" d="M209 155H303V179"/>
+  <circle cx="209" cy="155" r="3.1" fill="#171717"/>
+  <rect x="29" y="179" width="172" height="60" rx="6" class="op plain"/>
+  <text x="115" y="205" class="hi">Wkv</text>
+  <text x="115" y="227" class="val">[2, 512]</text>
+  <rect x="217" y="179" width="172" height="60" rx="6" class="op plain"/>
+  <text x="303" y="205" class="hi">Wgate</text>
+  <text x="303" y="227" class="val">[2, 512]</text>
+  <path class="link" d="M303 239V268"/>
+  <rect x="217" y="268" width="172" height="58" rx="6" class="op green"/>
+  <text x="303" y="293" class="hi">Softmax</text>
+  <text x="303" y="315" class="val">dim = 0</text>
+  <path class="link" d="M303 326V358"/>
+  <path class="link" d="M115 239V358"/>
+  <rect x="29" y="358" width="172" height="102" rx="6" class="op blue"/>
+  <text x="115" y="383" class="hi">KV</text>
+  <text x="115" y="413" class="val hi">[2,  8]</text>
+  <text x="115" y="441" class="val hi">[6, −2]</text>
+  <rect x="217" y="358" width="172" height="102" rx="6" class="op green"/>
+  <text x="303" y="383" class="hi">Weight</text>
+  <text x="303" y="413" class="val hi">[.25, .50]</text>
+  <text x="303" y="441" class="val hi">[.75, .50]</text>
+  <path class="wire" d="M115 460V478H209"/>
+  <path class="wire" d="M303 460V478H209"/>
+  <circle cx="209" cy="478" r="3.1" fill="#171717"/>
+  <path class="link" d="M209 478V500"/>
+  <rect x="54" y="500" width="310" height="64" rx="6" class="op peach"/>
+  <text x="209" y="528" class="hi">Weighted Sum</text>
+  <text x="209" y="550" class="val">[5, 3, …]   [1, 512]</text>
+  <path class="link" d="M209 564V585"/>
+  <rect x="54" y="585" width="310" height="43" rx="6" class="op plain"/>
+  <text x="209" y="612" class="hi">RMSNorm</text>
+  <path class="link" d="M209 628V666"/>
+  <rect x="54" y="666" width="310" height="68" rx="6" class="op lilac"/>
+  <text x="209" y="696" class="hi">z[2]</text>
+  <text x="209" y="718" class="val">1 × 512   ·   位置 4</text>
+  </g>
+  <g id="single-projection">
+  <path class="wire" d="M611 133V155"/>
+  <path class="link" d="M611 155H517V179"/>
+  <path class="link" d="M611 155H705V179"/>
+  <circle cx="611" cy="155" r="3.1" fill="#171717"/>
+  <rect x="431" y="179" width="172" height="60" rx="6" class="op plain"/>
+  <text x="517" y="205" class="hi">Wkv</text>
+  <text x="517" y="227" class="val">x[4] → [512]</text>
+  <path class="link" d="M517 239V304"/>
+  <rect x="431" y="304" width="172" height="60" rx="6" class="op plain"/>
+  <text x="517" y="330" class="hi">RMSNorm</text>
+  <text x="517" y="352" class="val">[512]</text>
+  <path class="link" d="M517 364V446"/>
+  <rect x="431" y="446" width="172" height="65" rx="6" class="op lilac"/>
+  <text x="517" y="474" class="hi">z[4]</text>
+  <text x="517" y="496" class="val">[512]</text>
+  <path class="link" d="M517 511V560"/>
+  <rect x="432" y="560" width="170" height="40" rx="4" class="op green"/>
+  <text x="517" y="586" class="val">position 4</text>
+  <rect x="619" y="179" width="172" height="60" rx="6" class="op plain"/>
+  <text x="705" y="205" class="hi">Wkv</text>
+  <text x="705" y="227" class="val">x[5] → [512]</text>
+  <path class="link" d="M705 239V304"/>
+  <rect x="619" y="304" width="172" height="60" rx="6" class="op plain"/>
+  <text x="705" y="330" class="hi">RMSNorm</text>
+  <text x="705" y="352" class="val">[512]</text>
+  <path class="link" d="M705 364V446"/>
+  <rect x="619" y="446" width="172" height="65" rx="6" class="op lilac"/>
+  <text x="705" y="474" class="hi">z[5]</text>
+  <text x="705" y="496" class="val">[512]</text>
+  <path class="link" d="M705 511V560"/>
+  <rect x="620" y="560" width="170" height="40" rx="4" class="op green"/>
+  <text x="705" y="586" class="val">position 5</text>
+  <path class="wire" d="M450 626V637H772V626"/>
+  <path class="link" d="M611 637V666"/>
+  <rect x="456" y="666" width="310" height="68" rx="6" class="op lilac"/>
+  <text x="611" y="696" class="hi">z[4]   ·   z[5]</text>
+  <text x="611" y="718" class="val">2 × 512   ·   位置 4, 5</text>
+  </g>
+</svg>

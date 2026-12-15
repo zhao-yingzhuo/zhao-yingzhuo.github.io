@@ -24,7 +24,7 @@
 
   <meta name="description" content="1. 同一个「大学出版社」，为什么要查两张表？ 把「这本书由北京大学出版社」里的「北京」换成「武汉」。用 DeepSeek-V3 分词器切开，两句话的最后一个 token 都是「大学出版社」。只看这个位置，模型能区分两家出版社吗？    末尾两个 token 主干词表 Engram 短语表     北京 &#x2F; 大学出版社 第 44892 行 第 114822 行   武汉 &#x2F; 大学出版社 第 44">
 <meta property="og:type" content="article">
-<meta property="og:title" content="跟着「北京大学出版社」看懂 Engram 的数据流">
+<meta property="og:title" content="Engram 的数据流">
 <meta property="og:url" content="https://zhao-yingzhuo.github.io/20261211145100_2984712135/index.html">
 <meta property="og:site_name" content="zhao-yingzhuo">
 <meta property="og:description" content="1. 同一个「大学出版社」，为什么要查两张表？ 把「这本书由北京大学出版社」里的「北京」换成「武汉」。用 DeepSeek-V3 分词器切开，两句话的最后一个 token 都是「大学出版社」。只看这个位置，模型能区分两家出版社吗？    末尾两个 token 主干词表 Engram 短语表     北京 &#x2F; 大学出版社 第 44892 行 第 114822 行   武汉 &#x2F; 大学出版社 第 44">
@@ -32,7 +32,7 @@
 <meta property="og:image" content="https://zhao-yingzhuo.github.io/20261211145100_2984712135/engram-forward.svg">
 <meta property="og:image" content="https://zhao-yingzhuo.github.io/20261211145100_2984712135/engram-prefetch.svg">
 <meta property="article:published_time" content="2026-12-11T06:51:00.000Z">
-<meta property="article:modified_time" content="2026-12-14T09:04:12.482Z">
+<meta property="article:modified_time" content="2026-12-15T06:53:42.231Z">
 <meta property="article:author" content="zhao-yingzhuo">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="推理优化">
@@ -53,7 +53,7 @@
   };
 </script>
 
-  <title>跟着「北京大学出版社」看懂 Engram 的数据流 | zhao-yingzhuo</title>
+  <title>Engram 的数据流 | zhao-yingzhuo</title>
   
 
 
@@ -216,7 +216,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          跟着「北京大学出版社」看懂 Engram 的数据流
+          Engram 的数据流
         </h1>
 
         <div class="post-meta">
@@ -233,7 +233,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-12-14 17:04:12" itemprop="dateModified" datetime="2026-12-14T17:04:12+08:00">2026-12-14</time>
+                <time title="修改时间：2026-12-15 14:53:42" itemprop="dateModified" datetime="2026-12-15T14:53:42+08:00">2026-12-15</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -639,7 +639,7 @@ C &amp;= \operatorname{Conv1D}(N) \\
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://zhao-yingzhuo.github.io/20261211145100_2984712135/" title="跟着「北京大学出版社」看懂 Engram 的数据流">https://zhao-yingzhuo.github.io/20261211145100_2984712135/</a>
+    <a href="https://zhao-yingzhuo.github.io/20261211145100_2984712135/" title="Engram 的数据流">https://zhao-yingzhuo.github.io/20261211145100_2984712135/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-cn" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -853,6 +853,18 @@ darkmode.showWidget();
       </div>
     </footer>
   </div>
+
+  <dialog class="image-viewer" aria-label="大图预览">
+    <div class="image-viewer-tools">
+      <button type="button" class="image-viewer-zoom">放大</button>
+      <button type="button" class="image-viewer-close" aria-label="关闭大图" title="关闭大图 (Esc)" autofocus>
+        <span aria-hidden="true">×</span>关闭
+      </button>
+    </div>
+    <div class="image-viewer-content" tabindex="0">
+      <img alt="文章插图">
+    </div>
+  </dialog>
 
   
   <script src="/lib/anime.min.js"></script>

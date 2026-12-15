@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 820 614" width="820" height="614" role="img" aria-labelledby="title desc">
+  <title id="title">V4.1 Flash 的 40 层 Attention 怎样分工？</title>
+  <desc id="desc">每行从左向右看。编码器先经过两层 SWA，再每六层写一份 2 比 1 的全局 KV。解码器每四层重选一次行号，五组共用 L20 逐 token 生成的全局 KV。每个方块代表一层。</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; font:18px Arial,"PingFang SC","Microsoft YaHei",sans-serif; fill:#151515 }
+      .num { font:bold 15px Arial,sans-serif }
+      .val { font:16px Menlo,Consolas,monospace }
+      .note { font-size:16px; fill:#393939 }
+      .paper { fill:#f5f5f5; stroke:#171717; stroke-width:1.25 }
+      .token { fill:#e4d7e9; stroke:#9969ac; stroke-width:1.1 }
+      .window { fill:none; stroke:#292929; stroke-width:1; stroke-dasharray:4 4 }
+      .op { stroke:#111; stroke-width:1.45; stroke-linejoin:round }
+      .peach { fill:#ffe8d0 }
+      .lilac { fill:#e4d9e9 }
+      .green { fill:#d9ead7 }
+      .blue { fill:#dce9fa }
+      .link,.wire { fill:none; stroke:#171717; stroke-width:1.55; stroke-linejoin:round }
+      .link { marker-end:url(#arrow) }
+      .red { fill:#f9d7d5 }
+      .plain { fill:white }
+      .hi { font-weight:bold }
+      .fade { fill:#777 }
+      .gap { fill:#fff; stroke:#737373; stroke-dasharray:5 4; stroke-width:1.2 }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.3" markerHeight="6.3" orient="auto">
+      <path d="M0 0 10 5 0 10 2.8 5Z" fill="#171717"/>
+    </marker>
+    <circle id="badge" r="13" fill="#fff" stroke="#161616" stroke-width="1.2"/>
+  </defs>
+  <rect width="820" height="614" fill="#fff"/>
+  <rect x="34" y="16" width="28" height="23" rx="4" class="op plain"/>
+  <text x="110" y="34" class="hi">SWA</text>
+  <rect x="202" y="16" width="28" height="23" rx="4" class="op green"/>
+  <text x="278" y="34" class="hi">Full</text>
+  <rect x="412" y="16" width="28" height="23" rx="4" class="op blue"/>
+  <text x="488" y="34" class="hi">Reindex</text>
+  <rect x="635" y="16" width="28" height="23" rx="4" class="op peach"/>
+  <text x="711" y="34" class="hi">Reuse</text>
+  <g id="encoder">
+  <rect x="12" y="60" width="796" height="235" rx="12" class="paper"/>
+  <text x="111" y="91" class="hi">Encoder  ·  2 : 1</text>
+  <text x="588" y="91" class="note">每组的绿色层写全局 KV，随后 5 层共享</text>
+  <rect x="43" y="109" width="61" height="36" rx="4" class="op plain"/>
+  <text x="73" y="133" class="val hi">L0</text>
+  <rect x="116" y="109" width="61" height="36" rx="4" class="op plain"/>
+  <text x="146" y="133" class="val hi">L1</text>
+  <text x="324" y="133" class="note">只有局部窗口</text>
+  <rect x="43" y="155" width="61" height="36" rx="4" class="op green"/>
+  <text x="73" y="179" class="val hi">L2</text>
+  <rect x="116" y="155" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="179" class="val hi">L3</text>
+  <rect x="189" y="155" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="179" class="val hi">L4</text>
+  <rect x="262" y="155" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="179" class="val hi">L5</text>
+  <rect x="335" y="155" width="61" height="36" rx="4" class="op peach"/>
+  <text x="365" y="179" class="val hi">L6</text>
+  <rect x="408" y="155" width="61" height="36" rx="4" class="op peach"/>
+  <text x="438" y="179" class="val hi">L7</text>
+  <path class="link" d="M481 173H530"/>
+  <text x="656" y="179" class="val hi">KV from L2</text>
+  <rect x="43" y="200" width="61" height="36" rx="4" class="op green"/>
+  <text x="73" y="224" class="val hi">L8</text>
+  <rect x="116" y="200" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="224" class="val hi">L9</text>
+  <rect x="189" y="200" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="224" class="val hi">L10</text>
+  <rect x="262" y="200" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="224" class="val hi">L11</text>
+  <rect x="335" y="200" width="61" height="36" rx="4" class="op peach"/>
+  <text x="365" y="224" class="val hi">L12</text>
+  <rect x="408" y="200" width="61" height="36" rx="4" class="op peach"/>
+  <text x="438" y="224" class="val hi">L13</text>
+  <path class="link" d="M481 218H530"/>
+  <text x="656" y="224" class="val hi">KV from L8</text>
+  <rect x="43" y="245" width="61" height="36" rx="4" class="op green"/>
+  <text x="73" y="269" class="val hi">L14</text>
+  <rect x="116" y="245" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="269" class="val hi">L15</text>
+  <rect x="189" y="245" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="269" class="val hi">L16</text>
+  <rect x="262" y="245" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="269" class="val hi">L17</text>
+  <rect x="335" y="245" width="61" height="36" rx="4" class="op peach"/>
+  <text x="365" y="269" class="val hi">L18</text>
+  <rect x="408" y="245" width="61" height="36" rx="4" class="op peach"/>
+  <text x="438" y="269" class="val hi">L19</text>
+  <path class="link" d="M481 263H530"/>
+  <text x="656" y="269" class="val hi">KV from L14</text>
+  </g>
+  <path class="link" d="M410 295V348"/>
+  <text x="560" y="328" class="note">L19 输出 → L20 输入</text>
+  <g id="decoder">
+  <rect x="12" y="348" width="796" height="254" rx="12" class="paper"/>
+  <text x="111" y="379" class="hi">Decoder  ·  1 : 1</text>
+  <text x="585" y="379" class="note">每组的第一层选行，随后 3 层沿用</text>
+  <rect x="43" y="394" width="61" height="36" rx="4" class="op green"/>
+  <text x="73" y="418" class="val hi">L20</text>
+  <rect x="116" y="394" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="418" class="val hi">L21</text>
+  <rect x="189" y="394" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="418" class="val hi">L22</text>
+  <rect x="262" y="394" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="418" class="val hi">L23</text>
+  <text x="456" y="417" class="val">Top-K from L20</text>
+  <path class="link" d="M596 412H567"/>
+  <rect x="43" y="435" width="61" height="36" rx="4" class="op blue"/>
+  <text x="73" y="459" class="val hi">L24</text>
+  <rect x="116" y="435" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="459" class="val hi">L25</text>
+  <rect x="189" y="435" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="459" class="val hi">L26</text>
+  <rect x="262" y="435" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="459" class="val hi">L27</text>
+  <text x="456" y="458" class="val">Top-K from L24</text>
+  <path class="link" d="M596 453H567"/>
+  <rect x="43" y="476" width="61" height="36" rx="4" class="op blue"/>
+  <text x="73" y="500" class="val hi">L28</text>
+  <rect x="116" y="476" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="500" class="val hi">L29</text>
+  <rect x="189" y="476" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="500" class="val hi">L30</text>
+  <rect x="262" y="476" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="500" class="val hi">L31</text>
+  <text x="456" y="499" class="val">Top-K from L28</text>
+  <path class="link" d="M596 494H567"/>
+  <rect x="43" y="517" width="61" height="36" rx="4" class="op blue"/>
+  <text x="73" y="541" class="val hi">L32</text>
+  <rect x="116" y="517" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="541" class="val hi">L33</text>
+  <rect x="189" y="517" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="541" class="val hi">L34</text>
+  <rect x="262" y="517" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="541" class="val hi">L35</text>
+  <text x="456" y="540" class="val">Top-K from L32</text>
+  <path class="link" d="M596 535H567"/>
+  <rect x="43" y="558" width="61" height="36" rx="4" class="op blue"/>
+  <text x="73" y="582" class="val hi">L36</text>
+  <rect x="116" y="558" width="61" height="36" rx="4" class="op peach"/>
+  <text x="146" y="582" class="val hi">L37</text>
+  <rect x="189" y="558" width="61" height="36" rx="4" class="op peach"/>
+  <text x="219" y="582" class="val hi">L38</text>
+  <rect x="262" y="558" width="61" height="36" rx="4" class="op peach"/>
+  <text x="292" y="582" class="val hi">L39</text>
+  <text x="456" y="581" class="val">Top-K from L36</text>
+  <path class="link" d="M596 576H567"/>
+  <path class="wire" d="M596 412V576"/>
+  <path class="wire" d="M640 494H596"/>
+  <rect x="640" y="458" width="144" height="72" rx="6" class="op green"/>
+  <text x="712" y="490" class="hi">Shared KV</text>
+  <text x="712" y="512" class="val">L20</text>
+  </g>
+</svg>

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 820 691" width="820" height="691" role="img" aria-labelledby="title desc">
+  <title id="title">同样八个位置，V4 的 CSA、CSA2 的编码器和解码器各写几行 KV？</title>
+  <desc id="desc">V4 把每个位置的投影分成前后两半，第一行取位置 0 到 3 的后半，第二行取前四个位置的前半与后四个位置的后半。新编码器相邻两行不重叠，每两个位置写一条。解码器每个位置保留一条。</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; font:18px Arial,"PingFang SC","Microsoft YaHei",sans-serif; fill:#151515 }
+      .num { font:bold 15px Arial,sans-serif }
+      .val { font:16px Menlo,Consolas,monospace }
+      .note { font-size:16px; fill:#393939 }
+      .paper { fill:#f5f5f5; stroke:#171717; stroke-width:1.25 }
+      .token { fill:#e4d7e9; stroke:#9969ac; stroke-width:1.1 }
+      .window { fill:none; stroke:#292929; stroke-width:1; stroke-dasharray:4 4 }
+      .op { stroke:#111; stroke-width:1.45; stroke-linejoin:round }
+      .peach { fill:#ffe8d0 }
+      .lilac { fill:#e4d9e9 }
+      .green { fill:#d9ead7 }
+      .blue { fill:#dce9fa }
+      .link,.wire { fill:none; stroke:#171717; stroke-width:1.55; stroke-linejoin:round }
+      .link { marker-end:url(#arrow) }
+      .red { fill:#f9d7d5 }
+      .plain { fill:white }
+      .hi { font-weight:bold }
+      .fade { fill:#777 }
+      .gap { fill:#fff; stroke:#737373; stroke-dasharray:5 4; stroke-width:1.2 }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.3" markerHeight="6.3" orient="auto">
+      <path d="M0 0 10 5 0 10 2.8 5Z" fill="#171717"/>
+    </marker>
+    <circle id="badge" r="13" fill="#fff" stroke="#161616" stroke-width="1.2"/>
+  </defs>
+  <rect width="820" height="691" fill="#fff"/>
+  <g id="v4-overlap">
+  <rect x="12" y="12" width="796" height="250" rx="11" class="paper"/>
+  <text x="143" y="47" class="hi">V4  ·  CSA  ·  4 : 1</text>
+  <text x="678" y="47" class="val">2 rows ready</text>
+  <rect x="113" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="147" y="95" class="val hi">0</text>
+  <rect x="200" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="234" y="95" class="val hi">1</text>
+  <rect x="287" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="321" y="95" class="val hi">2</text>
+  <rect x="374" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="408" y="95" class="val hi">3</text>
+  <rect x="461" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="495" y="95" class="val hi">4</text>
+  <rect x="548" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="582" y="95" class="val hi">5</text>
+  <rect x="635" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="669" y="95" class="val hi">6</text>
+  <rect x="722" y="72" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="756" y="95" class="val hi">7</text>
+  <text x="62" y="95" class="note">位置</text>
+  <text x="61" y="154" class="note">前半 A</text>
+  <text x="61" y="205" class="note">后半 B</text>
+  <rect x="113" y="129" width="328" height="39" rx="5" class="op blue"/>
+  <text x="277" y="155" class="val hi">KV[1]</text>
+  <rect x="113" y="180" width="328" height="39" rx="5" class="op green"/>
+  <text x="277" y="206" class="val hi">KV[0]</text>
+  <rect x="461" y="129" width="328" height="39" rx="5" class="gap"/>
+  <text x="625" y="155" class="note">等位置 11</text>
+  <rect x="461" y="180" width="328" height="39" rx="5" class="op blue"/>
+  <text x="625" y="206" class="val hi">KV[1]</text>
+  <text x="410" y="247" class="val">KV[1] = Pool(A[0…3], B[4…7])</text>
+  </g>
+  <g id="ratio-2">
+  <rect x="12" y="279" width="796" height="190" rx="11" class="paper"/>
+  <text x="150" y="315" class="hi">CSA2  ·  L2  ·  2 : 1</text>
+  <text x="678" y="315" class="val">4 rows ready</text>
+  <text x="62" y="362" class="note">位置</text>
+  <text x="62" y="436" class="note">行号</text>
+  <rect x="113" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="147" y="362" class="val hi">0</text>
+  <rect x="200" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="234" y="362" class="val hi">1</text>
+  <rect x="287" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="321" y="362" class="val hi">2</text>
+  <rect x="374" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="408" y="362" class="val hi">3</text>
+  <rect x="461" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="495" y="362" class="val hi">4</text>
+  <rect x="548" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="582" y="362" class="val hi">5</text>
+  <rect x="635" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="669" y="362" class="val hi">6</text>
+  <rect x="722" y="339" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="756" y="362" class="val hi">7</text>
+  <path class="wire" d="M147 373V386H234V373"/>
+  <path class="link" d="M191 386V411"/>
+  <rect x="114" y="411" width="155" height="38" rx="4" class="op green"/>
+  <text x="191" y="436" class="val hi">KV[0]</text>
+  <path class="wire" d="M321 373V386H408V373"/>
+  <path class="link" d="M365 386V411"/>
+  <rect x="288" y="411" width="155" height="38" rx="4" class="op green"/>
+  <text x="365" y="436" class="val hi">KV[1]</text>
+  <path class="wire" d="M495 373V386H582V373"/>
+  <path class="link" d="M539 386V411"/>
+  <rect x="462" y="411" width="155" height="38" rx="4" class="op green"/>
+  <text x="539" y="436" class="val hi">KV[2]</text>
+  <path class="wire" d="M669 373V386H756V373"/>
+  <path class="link" d="M713 386V411"/>
+  <rect x="636" y="411" width="155" height="38" rx="4" class="op green"/>
+  <text x="713" y="436" class="val hi">KV[3]</text>
+  </g>
+  <g id="ratio-1">
+  <rect x="12" y="488" width="796" height="190" rx="11" class="paper"/>
+  <text x="150" y="524" class="hi">CSA2  ·  L20  ·  1 : 1</text>
+  <text x="678" y="524" class="val">8 rows ready</text>
+  <text x="62" y="571" class="note">位置</text>
+  <text x="62" y="645" class="note">行号</text>
+  <rect x="113" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="147" y="571" class="val hi">0</text>
+  <rect x="200" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="234" y="571" class="val hi">1</text>
+  <rect x="287" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="321" y="571" class="val hi">2</text>
+  <rect x="374" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="408" y="571" class="val hi">3</text>
+  <rect x="461" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="495" y="571" class="val hi">4</text>
+  <rect x="548" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="582" y="571" class="val hi">5</text>
+  <rect x="635" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="669" y="571" class="val hi">6</text>
+  <rect x="722" y="548" width="68" height="34" rx="4" class="op lilac"/>
+  <text x="756" y="571" class="val hi">7</text>
+  <path class="link" d="M147 582V620"/>
+  <rect x="109" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="147" y="645" class="val hi">KV[0]</text>
+  <path class="link" d="M234 582V620"/>
+  <rect x="196" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="234" y="645" class="val hi">KV[1]</text>
+  <path class="link" d="M321 582V620"/>
+  <rect x="283" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="321" y="645" class="val hi">KV[2]</text>
+  <path class="link" d="M408 582V620"/>
+  <rect x="370" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="408" y="645" class="val hi">KV[3]</text>
+  <path class="link" d="M495 582V620"/>
+  <rect x="457" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="495" y="645" class="val hi">KV[4]</text>
+  <path class="link" d="M582 582V620"/>
+  <rect x="544" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="582" y="645" class="val hi">KV[5]</text>
+  <path class="link" d="M669 582V620"/>
+  <rect x="631" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="669" y="645" class="val hi">KV[6]</text>
+  <path class="link" d="M756 582V620"/>
+  <rect x="718" y="620" width="76" height="38" rx="4" class="op peach"/>
+  <text x="756" y="645" class="val hi">KV[7]</text>
+  </g>
+</svg>

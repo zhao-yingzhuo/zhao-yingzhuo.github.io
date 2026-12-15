@@ -537,6 +537,18 @@ darkmode.showWidget();
     </footer>
   </div>
 
+  <dialog class="image-viewer" aria-label="大图预览">
+    <div class="image-viewer-tools">
+      <button type="button" class="image-viewer-zoom">放大</button>
+      <button type="button" class="image-viewer-close" aria-label="关闭大图" title="关闭大图 (Esc)" autofocus>
+        <span aria-hidden="true">×</span>关闭
+      </button>
+    </div>
+    <div class="image-viewer-content" tabindex="0">
+      <img alt="文章插图">
+    </div>
+  </dialog>
+
   
   <script src="/lib/anime.min.js"></script>
   <script src="/lib/pjax/pjax.min.js"></script>
