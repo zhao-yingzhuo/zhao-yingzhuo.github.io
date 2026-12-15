@@ -19,31 +19,31 @@
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"caijizhuo.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"mac"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+    var CONFIG = {"hostname":"zhao-yingzhuo.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"mac"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
   </script>
 
   <meta name="description" content="把草稿模型从「自回归生成器」换成「块扩散填充器」—— 一次前向并行解出一整块 mask 位置；同时把目标模型的融合隐状态作为 KV 注入到草稿的每一层。输出分布与目标模型逐字解码完全一致。  归属：DFlash 出自 Z Lab &#x2F; UCSD（Chen, Liang, Liu），论文 arXiv:2602.06036，ICML 2026。  符号约定    符号 含义 备注     MtM_tM">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DFlash 投机解码：块扩散草稿与 KV 注入">
-<meta property="og:url" content="https://caijizhuo.github.io/20260919005200_86123031/index.html">
-<meta property="og:site_name" content="caijizhuo">
+<meta property="og:url" content="https://zhao-yingzhuo.github.io/20260919005200_86123031/index.html">
+<meta property="og:site_name" content="zhao-yingzhuo">
 <meta property="og:description" content="把草稿模型从「自回归生成器」换成「块扩散填充器」—— 一次前向并行解出一整块 mask 位置；同时把目标模型的融合隐状态作为 KV 注入到草稿的每一层。输出分布与目标模型逐字解码完全一致。  归属：DFlash 出自 Z Lab &#x2F; UCSD（Chen, Liang, Liu），论文 arXiv:2602.06036，ICML 2026。  符号约定    符号 含义 备注     MtM_tM">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://caijizhuo.github.io/20260919005200_86123031/fig-01-cost-model.svg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260919005200_86123031/fig-02-block-diffusion.svg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260919005200_86123031/fig-03-module-kv.svg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260919005200_86123031/fig-04-inference-cycle.svg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260919005200_86123031/fig-01-cost-model.svg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260919005200_86123031/fig-02-block-diffusion.svg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260919005200_86123031/fig-03-module-kv.svg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260919005200_86123031/fig-04-inference-cycle.svg">
 <meta property="article:published_time" content="2026-09-18T16:52:00.000Z">
 <meta property="article:modified_time" content="2026-12-11T02:19:46.507Z">
-<meta property="article:author" content="caijizhuo">
+<meta property="article:author" content="zhao-yingzhuo">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="推理优化">
 <meta property="article:tag" content="投机解码">
 <meta property="article:tag" content="大模型">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://caijizhuo.github.io/20260919005200_86123031/fig-01-cost-model.svg">
+<meta name="twitter:image" content="https://zhao-yingzhuo.github.io/20260919005200_86123031/fig-01-cost-model.svg">
 
-<link rel="canonical" href="https://caijizhuo.github.io/20260919005200_86123031/">
+<link rel="canonical" href="https://zhao-yingzhuo.github.io/20260919005200_86123031/">
 
 
 <script id="page-configurations">
@@ -56,7 +56,7 @@
   };
 </script>
 
-  <title>DFlash 投机解码：块扩散草稿与 KV 注入 | caijizhuo</title>
+  <title>DFlash 投机解码：块扩散草稿与 KV 注入 | zhao-yingzhuo</title>
   
 
 
@@ -107,7 +107,7 @@
 
     <a href="/" class="brand" rel="start">
       <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">caijizhuo</h1>
+      <h1 class="site-title">zhao-yingzhuo</h1>
       <span class="logo-line-after"><i></i></span>
     </a>
   </div>
@@ -206,16 +206,16 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://caijizhuo.github.io/20260919005200_86123031/">
+    <link itemprop="mainEntityOfPage" href="https://zhao-yingzhuo.github.io/20260919005200_86123031/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/portrait.jpg">
-      <meta itemprop="name" content="caijizhuo">
+      <meta itemprop="name" content="zhao-yingzhuo">
       <meta itemprop="description" content="Looks delicious">
     </span>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="caijizhuo">
+      <meta itemprop="name" content="zhao-yingzhuo">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -545,11 +545,11 @@ V_c = W_c^{V} H_c,\quad V_b = W_b^{V} H_b
 <div>
 <ul class="post-copyright">
   <li class="post-copyright-author">
-    <strong>本文作者： </strong>caijizhuo
+    <strong>本文作者： </strong>zhao-yingzhuo
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://caijizhuo.github.io/20260919005200_86123031/" title="DFlash 投机解码：块扩散草稿与 KV 注入">https://caijizhuo.github.io/20260919005200_86123031/</a>
+    <a href="https://zhao-yingzhuo.github.io/20260919005200_86123031/" title="DFlash 投机解码：块扩散草稿与 KV 注入">https://zhao-yingzhuo.github.io/20260919005200_86123031/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-cn" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -643,9 +643,9 @@ V_c = W_c^{V} H_c,\quad V_b = W_b^{V} H_b
 
       <div class="site-overview-wrap sidebar-panel">
         <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="caijizhuo"
+    <img class="site-author-image" itemprop="image" alt="zhao-yingzhuo"
       src="/images/portrait.jpg">
-  <p class="site-author-name" itemprop="name">caijizhuo</p>
+  <p class="site-author-name" itemprop="name">zhao-yingzhuo</p>
   <div class="site-description" itemprop="description">Looks delicious</div>
 </div>
 <div class="site-state-wrap motion-element">
@@ -673,7 +673,7 @@ V_c = W_c^{V} H_c,\quad V_b = W_b^{V} H_b
 </div>
   <div class="links-of-author motion-element">
       <span class="links-of-author-item">
-        <a href="https://github.com/caijizhuo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;caijizhuo" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+        <a href="https://github.com/zhao-yingzhuo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zhao-yingzhuo" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
       <span class="links-of-author-item">
         <a href="mailto:zhao_yingzhuo@foxmail.com" title="E-Mail → mailto:zhao_yingzhuo@foxmail.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
@@ -709,19 +709,19 @@ V_c = W_c^{V} H_c,\quad V_b = W_b^{V} H_b
   <span class="with-love">
     <i class="fa fa-user"></i>
   </span>
-  <span class="author" itemprop="copyrightHolder">caijizhuo</span>
+  <span class="author" itemprop="copyrightHolder">zhao-yingzhuo</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-area"></i>
     </span>
       <span class="post-meta-item-text">站点总字数：</span>
-    <span title="站点总字数">94k</span>
+    <span title="站点总字数">97k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
-    <span title="站点阅读时长">5:43</span>
+    <span title="站点阅读时长">5:53</span>
 </div><script src="https://unpkg.com/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
 
 <script>

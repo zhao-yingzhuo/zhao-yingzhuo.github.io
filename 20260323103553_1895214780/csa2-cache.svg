@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 820 704" width="820" height="704" role="img" aria-labelledby="title desc">
+  <title id="title">位置 6 何时写入 CSA2 的全局缓存？</title>
+  <desc id="desc">已看到位置 0 至 6。L2 两个位置一组，位置 6 留在状态中等待位置 7。L20 每个位置单独投影。位置 6 对应的 512 维向量在旋转之前分出一路用于生成 128 维的 Indexer K，另一路生成 Main KV。</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; font:18px Arial,"PingFang SC","Microsoft YaHei",sans-serif; fill:#151515 }
+      .num { font:bold 15px Arial,sans-serif }
+      .val { font:16px Menlo,Consolas,monospace }
+      .note { font-size:16px; fill:#393939 }
+      .paper { fill:#f5f5f5; stroke:#171717; stroke-width:1.25 }
+      .token { fill:#e4d7e9; stroke:#9969ac; stroke-width:1.1 }
+      .window { fill:none; stroke:#292929; stroke-width:1; stroke-dasharray:4 4 }
+      .op { stroke:#111; stroke-width:1.45; stroke-linejoin:round }
+      .peach { fill:#ffe8d0 }
+      .lilac { fill:#e4d9e9 }
+      .green { fill:#d9ead7 }
+      .blue { fill:#dce9fa }
+      .link,.wire { fill:none; stroke:#171717; stroke-width:1.55; stroke-linejoin:round }
+      .link { marker-end:url(#arrow) }
+      .red { fill:#f9d7d5 }
+      .plain { fill:white }
+      .hi { font-weight:bold }
+      .fade { fill:#777 }
+      .gap { fill:#fff; stroke:#737373; stroke-dasharray:5 4; stroke-width:1.2 }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.3" markerHeight="6.3" orient="auto">
+      <path d="M0 0 10 5 0 10 2.8 5Z" fill="#171717"/>
+    </marker>
+    <circle id="badge" r="13" fill="#fff" stroke="#161616" stroke-width="1.2"/>
+  </defs>
+  <rect width="820" height="704" fill="#fff"/>
+  <g id="step-1">
+  <rect x="12" y="12" width="796" height="195" rx="12" class="paper"/>
+  <use xlink:href="#badge" x="42" y="40"/>
+  <text x="42" y="45" class="num">1</text>
+  <text x="158" y="46" class="hi">Encoder  ·  L2  ·  Full</text>
+  <text x="688" y="46" class="val">2 tokens → 1 KV</text>
+  <text x="61" y="92" class="note">位置</text>
+  <rect x="110" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="146" y="91" class="val">0</text>
+  <rect x="207" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="243" y="91" class="val">1</text>
+  <rect x="304" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="340" y="91" class="val">2</text>
+  <rect x="401" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="437" y="91" class="val">3</text>
+  <rect x="498" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="534" y="91" class="val">4</text>
+  <rect x="595" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="631" y="91" class="val">5</text>
+  <rect x="692" y="66" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="728" y="91" class="val">6</text>
+  <path class="wire" d="M146 104V122H243V104"/>
+  <path class="link" d="M195 122V147"/>
+  <rect x="120" y="147" width="150" height="40" rx="4" class="op green"/>
+  <text x="195" y="173" class="val">KV[0]</text>
+  <path class="wire" d="M340 104V122H437V104"/>
+  <path class="link" d="M389 122V147"/>
+  <rect x="314" y="147" width="150" height="40" rx="4" class="op green"/>
+  <text x="389" y="173" class="val">KV[1]</text>
+  <path class="wire" d="M534 104V122H631V104"/>
+  <path class="link" d="M583 122V147"/>
+  <rect x="508" y="147" width="150" height="40" rx="4" class="op green"/>
+  <text x="583" y="173" class="val">KV[2]</text>
+  <path class="link" d="M728 104V147"/>
+  <rect x="670" y="147" width="116" height="40" rx="6" class="gap"/>
+  <text x="728" y="173" class="note">等位置 7</text>
+  <text x="61" y="173" class="note">分组</text>
+  </g>
+  <g id="step-2">
+  <rect x="12" y="223" width="796" height="202" rx="12" class="paper"/>
+  <use xlink:href="#badge" x="42" y="252"/>
+  <text x="42" y="257" class="num">2</text>
+  <text x="167" y="258" class="hi">Decoder  ·  L20  ·  Full</text>
+  <text x="688" y="258" class="val">1 token → 1 KV</text>
+  <text x="61" y="305" class="note">位置</text>
+  <text x="61" y="388" class="note">向量</text>
+  <rect x="110" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="146" y="304" class="val">0</text>
+  <path class="link" d="M146 317V360"/>
+  <rect x="107" y="360" width="78" height="42" rx="4" class="op plain"/>
+  <text x="146" y="387" class="val">z[0]</text>
+  <rect x="207" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="243" y="304" class="val">1</text>
+  <path class="link" d="M243 317V360"/>
+  <rect x="204" y="360" width="78" height="42" rx="4" class="op plain"/>
+  <text x="243" y="387" class="val">z[1]</text>
+  <rect x="304" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="340" y="304" class="val">2</text>
+  <path class="link" d="M340 317V360"/>
+  <rect x="301" y="360" width="78" height="42" rx="4" class="op plain"/>
+  <text x="340" y="387" class="val">z[2]</text>
+  <rect x="401" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="437" y="304" class="val">3</text>
+  <path class="link" d="M437 317V360"/>
+  <rect x="398" y="360" width="78" height="42" rx="4" class="op plain"/>
+  <text x="437" y="387" class="val">z[3]</text>
+  <rect x="498" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="534" y="304" class="val">4</text>
+  <path class="link" d="M534 317V360"/>
+  <rect x="495" y="360" width="78" height="42" rx="4" class="op plain"/>
+  <text x="534" y="387" class="val">z[4]</text>
+  <rect x="595" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="631" y="304" class="val">5</text>
+  <path class="link" d="M631 317V360"/>
+  <rect x="592" y="360" width="78" height="42" rx="4" class="op plain"/>
+  <text x="631" y="387" class="val">z[5]</text>
+  <rect x="692" y="279" width="72" height="38" rx="4" class="op lilac"/>
+  <text x="728" y="304" class="val">6</text>
+  <path class="link" d="M728 317V360"/>
+  <rect x="689" y="360" width="78" height="42" rx="4" class="op peach"/>
+  <text x="728" y="387" class="val">z[6]</text>
+  <rect x="680" y="271" width="96" height="139" rx="6" class="window"/>
+  <path class="link" d="M728 402V463H211V507"/>
+  <path class="link" d="M609 463V507"/>
+  <circle cx="609" cy="463" r="3.1" fill="#171717"/>
+  <text x="610" y="451" class="val">z[6]   [512]</text>
+  </g>
+  <g id="step-3">
+  <use xlink:href="#badge" x="42" y="461"/>
+  <text x="42" y="466" class="num">3</text>
+  <text x="120" y="467" class="hi">Cache Write</text>
+  <rect x="36" y="507" width="350" height="60" rx="6" class="op blue"/>
+  <text x="211" y="532">Linear  +  RMSNorm</text>
+  <text x="211" y="555" class="val">512 → 128</text>
+  <path class="link" d="M211 567V595"/>
+  <rect x="36" y="595" width="350" height="40" rx="6" class="op green"/>
+  <text x="211" y="621">RoPE  +  FP4</text>
+  <rect x="434" y="507" width="350" height="128" rx="6" class="op green"/>
+  <text x="609" y="563">RoPE  +  FP4</text>
+  <text x="609" y="590" class="val">512 → 512</text>
+  <path class="link" d="M211 635V664"/>
+  <text x="211" y="685" class="val hi">Indexer K[6]   [128]</text>
+  <path class="link" d="M609 635V664"/>
+  <text x="609" y="685" class="val hi">Main KV[6]   [512]</text>
+  </g>
+</svg>

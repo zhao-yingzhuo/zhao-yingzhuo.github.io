@@ -19,32 +19,35 @@
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"caijizhuo.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"mac"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+    var CONFIG = {"hostname":"zhao-yingzhuo.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":"mac"},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
   </script>
 
   <meta name="description" content="大模型Attention发展历程   MHA Multi Head Attention MHA 相比于传统的 Self-Attention 提升了模型的表达能力。例如一个专家组对比一个专家。 先看代码： 123456789101112131415161718192021222324252627282930313233def forward(        self,        hidden_">
 <meta property="og:type" content="article">
 <meta property="og:title" content="attention发展历程">
-<meta property="og:url" content="https://caijizhuo.github.io/20260323103553_1895214780/index.html">
-<meta property="og:site_name" content="caijizhuo">
+<meta property="og:url" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/index.html">
+<meta property="og:site_name" content="zhao-yingzhuo">
 <meta property="og:description" content="大模型Attention发展历程   MHA Multi Head Attention MHA 相比于传统的 Self-Attention 提升了模型的表达能力。例如一个专家组对比一个专家。 先看代码： 123456789101112131415161718192021222324252627282930313233def forward(        self,        hidden_">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/1.jpg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/2.jpg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/3.jpg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/4.jpg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/5.jpg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/6.jpg">
-<meta property="og:image" content="https://caijizhuo.github.io/20260323103553_1895214780/7.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/1.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/2.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/3.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/4.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/5.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/6.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/7.jpg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/csa2-cache.svg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/csa2-index.svg">
+<meta property="og:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/csa2-attention.svg">
 <meta property="article:published_time" content="2026-03-23T02:35:53.000Z">
-<meta property="article:modified_time" content="2026-12-11T02:19:46.509Z">
-<meta property="article:author" content="caijizhuo">
+<meta property="article:modified_time" content="2026-12-14T09:31:42.860Z">
+<meta property="article:author" content="zhao-yingzhuo">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Attention">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://caijizhuo.github.io/20260323103553_1895214780/1.jpg">
+<meta name="twitter:image" content="https://zhao-yingzhuo.github.io/20260323103553_1895214780/1.jpg">
 
-<link rel="canonical" href="https://caijizhuo.github.io/20260323103553_1895214780/">
+<link rel="canonical" href="https://zhao-yingzhuo.github.io/20260323103553_1895214780/">
 
 
 <script id="page-configurations">
@@ -57,7 +60,7 @@
   };
 </script>
 
-  <title>attention发展历程 | caijizhuo</title>
+  <title>attention发展历程 | zhao-yingzhuo</title>
   
 
 
@@ -108,7 +111,7 @@
 
     <a href="/" class="brand" rel="start">
       <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">caijizhuo</h1>
+      <h1 class="site-title">zhao-yingzhuo</h1>
       <span class="logo-line-after"><i></i></span>
     </a>
   </div>
@@ -207,16 +210,16 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://caijizhuo.github.io/20260323103553_1895214780/">
+    <link itemprop="mainEntityOfPage" href="https://zhao-yingzhuo.github.io/20260323103553_1895214780/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/portrait.jpg">
-      <meta itemprop="name" content="caijizhuo">
+      <meta itemprop="name" content="zhao-yingzhuo">
       <meta itemprop="description" content="Looks delicious">
     </span>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="caijizhuo">
+      <meta itemprop="name" content="zhao-yingzhuo">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -237,7 +240,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-12-11 10:19:46" itemprop="dateModified" datetime="2026-12-11T10:19:46+08:00">2026-12-11</time>
+                <time title="修改时间：2026-12-14 17:31:42" itemprop="dateModified" datetime="2026-12-14T17:31:42+08:00">2026-12-14</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -262,14 +265,14 @@
                 <i class="far fa-file-word"></i>
               </span>
                 <span class="post-meta-item-text">本文字数：</span>
-              <span>6.2k</span>
+              <span>9k</span>
             </span>
             <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
                 <i class="far fa-clock"></i>
               </span>
                 <span class="post-meta-item-text">阅读时长 &asymp;</span>
-              <span>23 分钟</span>
+              <span>33 分钟</span>
             </span>
 
         </div>
@@ -473,6 +476,105 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">Gated_MLA</span>(<span class="params">x, cache</span>):</span><br><span class="line">    <span class="comment"># --- 1. Query 路径 ---</span></span><br><span class="line">    q = Linear_Q_down(x)</span><br><span class="line">    q = RMSNorm(q)</span><br><span class="line">    q = Linear_Q_up(q)</span><br><span class="line">    </span><br><span class="line">    q_nope, q_rope = split(q)</span><br><span class="line">    q_rope = RoPE(q_rope)                 <span class="comment"># 图中Q侧正常应用RoPE</span></span><br><span class="line">    Q = cat(q_nope, q_rope)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- 2. KV 路径 ---</span></span><br><span class="line">    kv = Linear_KV_down(x)</span><br><span class="line">    kv_lora, k_rope = split(kv)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 图中右侧 k_rope 标注了 &quot;X RoPE&quot; 和 &quot;False&quot;，说明KV侧不应用RoPE</span></span><br><span class="line">    <span class="comment"># 直接从 cache 读取或写入 (pe_cache / kv_cache 机制)</span></span><br><span class="line">    </span><br><span class="line">    kv_norm = RMSNorm(kv_lora)</span><br><span class="line">    k_nope, V = split(Linear_KV_up(kv_norm))</span><br><span class="line">    </span><br><span class="line">    K = cat(k_nope, k_rope)               <span class="comment"># 拼接无位置编码的 k_rope</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- 3. 门控路径 (Gating) ---</span></span><br><span class="line">    gate = Sigmoid(Linear_Gate(x))        <span class="comment"># 从原始输入x计算门控信号</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- 4. 注意力计算 ---</span></span><br><span class="line">    attn_out = Attention(Q, K, V)         <span class="comment"># MHA mode</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># --- 5. 输出与门控融合 ---</span></span><br><span class="line">    gated_out = attn_out * gate           <span class="comment"># 逐元素相乘</span></span><br><span class="line">    out = Linear_O(gated_out)</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> out</span><br></pre></td></tr></table></figure>
 <p>基本上就是MLA加了个门控单元。而加入门控后，模型根据当前层的原始输入 x 计算出一个 0~1 之间的门控信号。这个信号相当于一个软开关（Soft Switch）：决定哪些通道的注意力信息应该被保留，哪些应该被抑制。这是一种数据依赖的非线性特征选择。<br>
 图中 KV 侧的 k_rope 标有 False（不应用 RoPE），说明位置信息主要由 Q 侧或外部机制提供。门控机制在这里起到了内容与位置信息的解耦调节器作用。它根据当前的内容状态x，动态决定是否需要采纳带有位置信息的注意力结果，防止位置偏差导致注意力汇聚（Attention Sink）等异常。</p>
+<h1 id="csa2-deepseek-v41-flash"><a class="markdownIt-Anchor" href="#csa2-deepseek-v41-flash"></a> CSA2 · DeepSeek V4.1 Flash</h1>
+<p>假设模型正在处理第 7 个 token。L20 从全局 KV 里选了位置 <code>[0, 5]</code>，到了 L24，用的还是同一份 KV，选中的位置却变成了 <code>[1, 4]</code>。再往下走一层，L25 连位置都沿用了，Attention 的输出还会变吗？</p>
+<p>回到前面 V4 的 CSA。每个 CSA 层都要维护自己的压缩 KV，给压缩后的位置打分，最后读出 Top-K 条 KV。如果相邻几层关注的位置很接近，能不能把这些工作省掉一部分？</p>
+<p><strong>CSA2（Compressed Sparse Attention 2）把“存哪些向量”和“这次读哪几行”分开了。</strong> 多层可以共享一份全局 KV，隔几层换一次读的位置。至于读回来以后各占多大权重，每一层都自己算。</p>
+<p>下面只跟踪这一次 Decode。层号和位置都从 0 开始，第 7 个 token 对应位置 6。为了能手算，把 Top-512 缩成 Top-2，窗口从 128 缩成 2。图中的分数和向量是为讲解构造的，实际配置见<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json#L26-L39">官方推理配置</a>和<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=22">技术报告第 22 页</a>。</p>
+<h2 id="同一个-token为什么在-l2-要等在-l20-却能直接写入"><a class="markdownIt-Anchor" href="#同一个-token为什么在-l2-要等在-l20-却能直接写入"></a> 同一个 token，为什么在 L2 要等，在 L20 却能直接写入？</h2>
+<p>先看图里最右边的位置 6。上半张图里，前面 6 个 token 只留下了 3 条全局 KV。下半张图里，7 个 token 各有一条。到了 L20，名字里还有 Compressed，怎么反而不压缩了？</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-cache.svg" alt="CSA2 写缓存。L2 把相邻两个位置合成一条，位置 6 等待位置 7。L20 为位置 6 单独生成一条向量，再分出 Indexer K 和 Main KV。"></p>
+<p><em>图 8　紫色方块是位置编号。上下两排分别取自 L2 和 L20，各自使用本层的输入。</em> <a href="/20260323103553_1895214780/csa2-cache.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=7">模型结构图</a></p>
+<p><strong>1　Encoder · L2</strong>　V4 的 CSA 每 4 个 token 产出一条 KV，相邻两组还会共用一部分输入。CSA2 去掉了这段重叠和压缩器里的绝对位置嵌入。在 V4.1 Flash 的编码器里，L2 依次处理 <code>[0, 1]</code>、<code>[2, 3]</code>、<code>[4, 5]</code>，每组单独做加权求和。</p>
+<p>拿位置 4、5 的某一个通道来说，假设投影值是 <code>[2, 6]</code>，门控分数经过 Softmax 得到 <code>[0.25, 0.75]</code>，那么归一化前这个通道就是 <code>2 × 0.25 + 6 × 0.75 = 5</code>。位置 6 的投影值和门控分数先留在压缩器里，等位置 7 到了再合并。<strong>局部窗口已经能看到位置 6</strong>，等的是全局 KV 的写入。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L458-L485">Compressor 实现</a></p>
+<p><strong>2　Decoder · L20</strong>　解码器从编码器最后一层的输出取数据。L20 的压缩比是 1，每个位置单独做一次 Linear 和 RMSNorm。位置 6 的 5120 维输入就这样变成 512 维的 <code>z[6]</code>。这里保留了每个 token 的粒度，省空间靠的是<strong>L20～L39 这 20 层合用一份全局 KV</strong>。</p>
+<p><strong>3　Cache Write</strong>　顺着 <code>z[6]</code> 往下看。同一个位置要写入两张表，后面用它们回答两个问题。</p>
+<table>
+<thead>
+<tr>
+<th>位置 6 写到哪里</th>
+<th style="text-align:right">每行多宽</th>
+<th>什么时候读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indexer K</td>
+<td style="text-align:right">128 维</td>
+<td>给各个位置打分，决定读哪几行</td>
+</tr>
+<tr>
+<td>Main KV</td>
+<td style="text-align:right">512 维</td>
+<td>选好行号后，计算 Attention 和加权求和</td>
+</tr>
+</tbody>
+</table>
+<p>V4 的 Indexer 从隐状态另做一次压缩。CSA2 直接从<strong>旋转前</strong>的 <code>z[6]</code> 投影出 Indexer K。两路各自对末尾 64 维做 RoPE，再做 FP4 量化。这样每条索引键和它指向的 Main KV 天然一一对应。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=10">两代压缩器的变化</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L536-L549">生成 Indexer K</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L740-L764">写入 Main KV</a></p>
+<h2 id="l20-只选了-0-和-5l24-为什么还能选到-1-和-4"><a class="markdownIt-Anchor" href="#l20-只选了-0-和-5l24-为什么还能选到-1-和-4"></a> L20 只选了 0 和 5，L24 为什么还能选到 1 和 4？</h2>
+<p>关键在图中两种颜色。绿色是 L20 自己要读的两个位置，蓝色是留给后面几层重新选择的范围。看位置 1，它在 L20 只得了 1 分，却跟着旁边的 9 分一起进了候选池。</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-index.svg" alt="L20 按位置选出 0 和 5，同时按块保留 0、1、4、5、6。L24 使用自己的 Indexer Q 在候选池内重选，位置 2 虽有 10 分仍被屏蔽。"></p>
+<p><em>图 9　每列始终对应同一个位置。为了看清筛选过程，把每块 8 个位置缩成 2 个，最多保留 3 块。图中按参考代码画出屏蔽前的分数。</em> <a href="/20260323103553_1895214780/csa2-index.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=11">论文原图</a></p>
+<p><strong>4　Full · L20</strong>　Full 指的是这一层既写缓存，又自己选行。真实的 Indexer 有 32 个查询头，每个头拿自己的 128 维 Q 和同一行 Indexer K 做点积，再经过 ReLU，最后按头加权求和。为了把每个分数都算出来，这里只留一个头、两个维度，把缩放和头权重合起来设成 1。</p>
+<p>L20 的 Indexer Q 是 <code>[1, 0]</code>，恰好只看每个键的第一个数。比如位置 5 的键是 <code>[8, 3]</code>，得分就是 <code>1 × 8 + 0 × 3 = 8</code>。七个分数依次为 <code>[9, 1, 6, 2, 7, 8, 4]</code>，最高的两个是 9 和 8，所以 L20 读的是 <strong>Main KV 的第 0、5 行</strong>。L21～L23 直接沿用这两个行号。</p>
+<p><strong>5　Block Max</strong>　同一排分数再用一次。每两个位置取最大值，四块分别得到 <code>[9, 6, 8, 4]</code>。按分数排，最后一块本来会落选。但最新的块只填了位置 6，<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L584-L611">参考代码</a>会把最新可见块的分数临时设成正无穷，保证它占一个名额。</p>
+<p>另外两个名额归 9 分和 8 分的块。把这三块展开，候选池就是 <strong><code>[0, 1, 4, 5, 6]</code></strong>。位置 1 和 4 虽然没进 L20 的 Top-2，却分别和位置 0、5 在同一块，因而保留了被后续层选中的机会。</p>
+<p><strong>6　Reindex · L24</strong>　Indexer K 仍然读 L20 的缓存。换成本层的 Indexer Q <code>[0, 1]</code>，现在看的是每个键的第二个数。位置 1 从 1 分变成 9 分，位置 4 从 7 分变成 8 分。</p>
+<p>再看红色的 <strong>位置 2</strong>。它能拿到全场最高的 10 分，可它所在的块已经被 L20 淘汰。屏蔽掉位置 2、3 后，L24 最终选中 <strong><code>[1, 4]</code></strong>。这就是分层筛选的取舍。后面的层有机会改变选择，但只能在 L20 留下的范围里选。</p>
+<h2 id="l25-连行号都沿用了输出还会变吗"><a class="markdownIt-Anchor" href="#l25-连行号都沿用了输出还会变吗"></a> L25 连行号都沿用了，输出还会变吗？</h2>
+<p>会。上一步的 9 分和 8 分只用来选行。以 L24 为例，同一个 1280 维的低秩向量经过两组不同的投影，得到两套 Q。Indexer 的 <code>32 × 128</code> 用来选行，主 Attention 的 <code>64 × 512</code> 用来算权重。L25 省掉了第一套 Q，第二套还要用自己的输入重新算。</p>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAC9UExURVlZWdPT07KysmRkZIWFhfT09JmZmWZmZm9vb39/fxkZGUxMTDMzM3p6epCQkKamppubm729venp6cjIyN7e3tbW1s/Pz8LCwnx8fLS0tFZWVoiIiI+Pj6GhoeTk5Glpabu7u93d3evr66CgoJSUlKqqqsnJyeDg4Hd3d8PDw+Xl5bi4uNHR0dvb26Ojo6urq+fn51hYWDg4OCgoKHBwcK2traenp0FBQe7u7vHx8U5OTre3t8zMzHV1df///7GrnpQAAAA/dFJOU///////////////////////////////////////////////////////////////////////////////////AI4mfBcAAAUGSURBVHja7NoJb6M4GMZxY0NCD64kve/pMZ2d3Z297+X7f6zFNmBAMUXa6URl/q9UJSWPUPzrizFWRUlNLgEBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYYIEFAVhggQUWWGBBABZYYIEFFlgQgAUWWGCBBRYEYIEFFlhggQUBWGCBBRZYYEEAFlhggQUWWBCABRZYYIEFFgRggQUWWGCBBQFYYIEFFlhgQQAWWGCBBRZYEIAFFlhggQUWBGCBBRZYn6cCIcRXgvX/h9qcIVBqDdbEM8RCxGCB9QqXYRwHYDHBgwXWl8eKZKiESHI3Ba1kWs3fKixcaJUl1YyeBm7Ocq+yLItUiVBGnXxenSHJolIKEcwHq6ikbOX1YGVzQCTN8LPmSLreghUl9sN4Uw7yajMrLC0TZ1ImzqY6FEop0+pIaEN5HaoOxVuwEqFyc4I46uSlzOLqgxlh6UaR9l3VYWl9Fdoxb1Q90KJtu41pwwFW/WHhTtW8i7TafLCqRsk6bsGw63L9qurXRmuIlbT9lDQnlXU+nBFW1Q2qnZbDprWa2tjR90LZFqx1/+Td/HpGWLlrLDvIwTcx6dQ1Vrntbig68cDms3JwbA5Y1azs1ger6sNV/bbIw1jU81MvNAGrl58RVn8ozW+btF08iGFoAlYvP3csfVur1gJBEIA1uBmue5dhZDOyO2epbmgCVi8/I6x0MMHH9pjsTfBhNzQBq5uPZoQlB0uH3DZG4EZqQ26fL3sZq5uf09Ih6qw3i/pm6BZO0qZX7rrUS68Xsbr5ZE4rePMk08pk9aUZugfqppvs6AM1Acvlo/StP+6EbW06z8hJqxbYp2BZPQUnFsLsKuhQdaHqn5ewbF7KXIn0jWO5MqOQ7RaNLPtbNMmmhimj0GUmYLl8Gs0Lq4wyPbTu1l2QKqHSouzs3OlDIslW5SQsnY/NXmFplyNvEuuLV/Tau9BzwiraDUSwXmysztYWWNtL1psXeumgIrDGaqXvBfUuvtqUYI3V2t1wk1e2msFluJJm6zDJXv/fIfjPP7DAAgsssCiwwAILLLDAosACCyywwAKLAgsssMACC6zt9fDz/v75tyOB+98PD2+ORgKffjw4OP1uJPDxl+Xy8v1I4MPF3t7VNyOB4/vF4uzdzrG+39f1kz/w66Guv/yBvw90KX/gZKkr8Qf+2dOV+gNHC12/7RxrabD2/a31bLAO/a11YbAO/K21MFhLf2s9Gqw9f2vdGqzFu11jnVusE2/gxmI9eQOnFuvYG7i0WH7uK4t15w2cWazrXWP9a7H8f/bQYvm/6IPF+sF/pVssf19Ii/WH/0K2WH/uGuvEWC39gSdj9Twy+Rqri5EZx1gt/IE7Y/XoD1wbq9vd3w1PlufnD2OBp+ebm/uxwPHF6emnscDR4vLy41jg7vHq6sNY4Pr27OyYdRaLUrDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssMCiwAILLLDAAosCCyywwAILLAossMACCyywKLDAAgsssL6u+k+AAQCR9eHtLKvLfwAAAABJRU5ErkJggg==" data-original="/20260323103553_1895214780/csa2-attention.svg" alt="L24 和 L25 沿用相同的全局行号。为了单独观察 Q 的作用，令两层的局部 KV 也取相同的数值。换一个主查询，输出从第一维转到第二维。"></p>
+<p><em>图 10　橙色来自每层自己的滑动窗口，蓝色来自 L20。这里特意让两个窗口的数值相同，只改变主 Q。小数保留四位。</em> <a href="/20260323103553_1895214780/csa2-attention.svg">放大看图</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L766-L791">Attention.forward</a></p>
+<p><strong>7　Gather</strong>　窗口大小是 2，当前位置是 6，最近两条就是 <code>W[5]</code>、<code>W[6]</code>。再用 L24 的 Top-2 读出 <code>G[1]</code>、<code>G[4]</code>。四条向量一起送进同一次 Sparse Attention。图中用的是逻辑位置，代码里还要换算成缓存下标。</p>
+<p>比如 Decode 时，窗口是一个环形缓冲区，位置 5、6 分别落在槽位 <code>5 % 2 = 1</code>、<code>6 % 2 = 0</code>。全局 KV 接在两个窗口槽位之后，所以全局行号 1、4 要各加 2。最终传给内核的下标是 <strong><code>[1, 0, 3, 6]</code></strong>。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L409-L426">窗口下标</a> · <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L578-L581">全局下标偏移</a></p>
+<p><strong>8　Sparse Attention</strong>　先看左边 L24。把缩放并入主 Q，得到 <code>[1, 0]</code>。它和四条 KV 点积，得到 <code>[−1, 0, 1, 0]</code>。这个头还有一个可学习的 Attention Sink，假设它的 logit 是 0，那么 Softmax 的分母就是 <code>exp(−1) + 1 + exp(1) + 1 + 1 ≈ 6.0862</code>。最后那个 1 来自 Sink，只进分母，所以图中四个权重之和小于 1。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/kernel.py#L358-L386">内核里的点积、累加和 Sink</a></p>
+<p><strong>9　Weighted Sum · L25 Reuse</strong>　L24 把同一批 KV 当作 V 加权求和。第一维是 <code>−0.0604 + 0.4466 = 0.3862</code>，第二维是 <code>−0.1643 + 0.1643 = 0</code>。右边 L25 跳过了整个 Indexer，沿用 L24 的行号。只把缩放后的主 Q 换成 <code>[0, 1]</code>，权重最大的一行就从 <code>G[1]</code> 换成了 <code>G[4]</code>，这个头的输出也变成 <strong><code>[0, 0.3862]</code></strong>。</p>
+<p>图画到单个头的加权和为止。实际模型的 64 个头各自算出 512 维结果，再做逆向 RoPE、分组投影和输出投影。下一个 token 到来时，L20 会为新的查询重新选择位置。</p>
+<h2 id="上下文长到-100-万个-token哪一步还要全扫"><a class="markdownIt-Anchor" href="#上下文长到-100-万个-token哪一步还要全扫"></a> 上下文长到 100 万个 token，哪一步还要全扫？</h2>
+<p>把例子放回 <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/config.json#L25-L52">40 层主干</a>。<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/config.json#L34">V4 Flash</a> 在前两层之后交替使用 CSA 和 HCA。V4.1 Flash 把这部分统一成了 CSA2。顺着表格数一遍，主干里有 <strong>4 层负责写全局 KV，8 层负责选 Top-K，40 层都算自己的 Attention</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>层号</th>
+<th>全局 KV 来源</th>
+<th>谁来选 Top-512</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0～1</td>
+<td>只有局部窗口</td>
+<td>无</td>
+</tr>
+<tr>
+<td>L2～19</td>
+<td>L2、8、14 各写一份，2 合 1</td>
+<td>每组 1 层 Full，接 5 层 Reuse</td>
+</tr>
+<tr>
+<td>L20～23</td>
+<td>L20 写一份，每个 token 一行</td>
+<td>L20 Full，接 3 层 Reuse</td>
+</tr>
+<tr>
+<td>L24～39</td>
+<td>继续读 L20</td>
+<td>L24、28、32、36 做 Reindex，各接 3 层 Reuse</td>
+</tr>
+</tbody>
+</table>
+<p>假设当前可见 <strong>1,000,000</strong> 个位置，只看这次 Decode 经过的 20 个解码器层。</p>
+<ul>
+<li><strong>存多少行？</strong> L20 为解码器维护 100 万行 Main KV 和对应的 Indexer K。每层还各自保留最近 128 条 SWA KV。</li>
+<li><strong>打多少分？</strong> L20 的 Indexer 仍要扫过 100 万个位置。按<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf#page=12">论文的分层索引算法</a>，后面 4 个 Reindex 层各自最多看 <code>2,048 × 8 = 16,384</code> 个位置，其余 15 层跳过 Indexer。</li>
+<li><strong>主 Attention 读多少条？</strong> 每层最多选 512 条全局 KV，加上 128 条局部 KV，共 640 条。两路可能覆盖同一个 token，比如例子中 L20 的位置 5。它们来自不同投影，都会参与计算。</li>
+</ul>
+<p>这里有个容易影响性能估算的实现细节。打开<a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py#L551-L581">官方参考代码</a>，可以看到它先对全部可见的 Indexer K 做点积，再用候选掩码把池外分数置为负无穷。图 9 里位置 2 的 10 分就是这样算出来的。要把 Reindex 的打分量也限制在 16,384 个位置以内，内核需要在点积前就按候选块读取 K。</p>
+<details>
+<summary>展开看图 8～10 对应的单步 Decode 伪代码</summary>
+<p>下面跟踪 L20～L39。省略量化、位置编码和张量并行，窗口与全局 KV 分开取行，行号沿用图中的逻辑位置。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> layer <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">20</span>, <span class="number">40</span>):</span><br><span class="line">    x = attention_input(layer)</span><br><span class="line">    q, window = local_q_and_window(x, layer)  <span class="comment"># 每层都更新</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> layer == <span class="number">20</span>:                           <span class="comment"># ②③ Full</span></span><br><span class="line">        z = rms_norm(kv_proj(x))</span><br><span class="line">        index_k.append(key_proj_and_norm(z))</span><br><span class="line">        main_kv.append(z)</span><br><span class="line">        scores = index_score(x, index_k)      <span class="comment"># ④ 全部可见位置</span></span><br><span class="line">        ids = topk_positions(scores, k=<span class="number">512</span>)</span><br><span class="line">        pool = select_blocks(scores, size=<span class="number">8</span>,  <span class="comment"># ⑤ 按块取最大值</span></span><br><span class="line">                             keep=<span class="number">2048</span>, pin_last=<span class="literal">True</span>)</span><br><span class="line">    <span class="keyword">elif</span> layer <span class="keyword">in</span> (<span class="number">24</span>, <span class="number">28</span>, <span class="number">32</span>, <span class="number">36</span>):           <span class="comment"># ⑥ Reindex</span></span><br><span class="line">        scores = index_score(x, index_k)</span><br><span class="line">        ids = topk_positions(mask_outside(scores, pool), k=<span class="number">512</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Reuse 层直接使用最近一次选出的 ids</span></span><br><span class="line">    kv = concat(window, main_kv[ids])         <span class="comment"># ⑦ Gather</span></span><br><span class="line">    logits = q @ kv.T / sqrt(head_dim)        <span class="comment"># ⑧ 每个头独立计算</span></span><br><span class="line">    p = softmax(append(logits, sink[layer]))[:-<span class="number">1</span>]</span><br><span class="line">    out = output_proj(p @ kv)                 <span class="comment"># ⑨ 加权求和后投影</span></span><br><span class="line">    advance_block(out)</span><br></pre></td></tr></table></figure>
+</details>
 
     </div>
 
@@ -484,11 +586,11 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
 <div>
 <ul class="post-copyright">
   <li class="post-copyright-author">
-    <strong>本文作者： </strong>caijizhuo
+    <strong>本文作者： </strong>zhao-yingzhuo
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://caijizhuo.github.io/20260323103553_1895214780/" title="attention发展历程">https://caijizhuo.github.io/20260323103553_1895214780/</a>
+    <a href="https://zhao-yingzhuo.github.io/20260323103553_1895214780/" title="attention发展历程">https://zhao-yingzhuo.github.io/20260323103553_1895214780/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-cn" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -574,15 +676,15 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8Battention%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text"> 大模型Attention发展历程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#mha-multi-head-attention"><span class="nav-number">2.</span> <span class="nav-text"> MHA Multi Head Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#mqa-multi-query-attention"><span class="nav-number">3.</span> <span class="nav-text"> MQA Multi Query Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#gqa-group-query-attention"><span class="nav-number">4.</span> <span class="nav-text"> GQA Group Query Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#mla-multi-latent-attention"><span class="nav-number">5.</span> <span class="nav-text"> MLA Multi Latent Attention</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E7%89%88"><span class="nav-number">5.1.</span> <span class="nav-text"> 原版</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9F%A9%E9%98%B5%E5%90%B8%E6%94%B6"><span class="nav-number">5.2.</span> <span class="nav-text"> 矩阵吸收</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#nsa-natural-sparse-attention"><span class="nav-number">6.</span> <span class="nav-text"> NSA Natural Sparse Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#dsa-deepseek-sparse-attention"><span class="nav-number">7.</span> <span class="nav-text"> DSA DeepSeek Sparse Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#deepseek-v4-attention-sliding-window-attention-compressed-sparse-attention-heavily-compressed-attention"><span class="nav-number">8.</span> <span class="nav-text"> DeepSeek V4 Attention: Sliding Window Attention + Compressed Sparse Attention + Heavily Compressed Attention</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#swa-sliding-window-attention"><span class="nav-number">8.1.</span> <span class="nav-text"> SWA Sliding Window Attention</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#compressor"><span class="nav-number">8.2.</span> <span class="nav-text"> compressor</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#csa-compressed-sparse-attention"><span class="nav-number">8.3.</span> <span class="nav-text"> CSA Compressed Sparse Attention</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#heavily-compressed-attention"><span class="nav-number">8.4.</span> <span class="nav-text"> Heavily Compressed Attention</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#kimi-k3-kda-kimi-delta-attention-gated-mla"><span class="nav-number">9.</span> <span class="nav-text"> Kimi K3: KDA (Kimi Delta Attention) + Gated MLA</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#kda-kimi-delta-attention"><span class="nav-number">9.1.</span> <span class="nav-text"> KDA Kimi Delta Attention</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%90%E4%B8%AA%E6%A8%A1%E5%9D%97%E8%A7%A3%E9%87%8A"><span class="nav-number">9.1.1.</span> <span class="nav-text"> 逐个模块解释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E6%B5%81%E7%A8%8B%E8%A7%A3%E9%87%8A"><span class="nav-number">9.1.2.</span> <span class="nav-text"> 计算流程解释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E7%82%B9"><span class="nav-number">9.1.3.</span> <span class="nav-text"> 特点：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#gated-mla"><span class="nav-number">9.2.</span> <span class="nav-text"> Gated MLA</span></a></li></ol></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8Battention%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text"> 大模型Attention发展历程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#mha-multi-head-attention"><span class="nav-number">2.</span> <span class="nav-text"> MHA Multi Head Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#mqa-multi-query-attention"><span class="nav-number">3.</span> <span class="nav-text"> MQA Multi Query Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#gqa-group-query-attention"><span class="nav-number">4.</span> <span class="nav-text"> GQA Group Query Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#mla-multi-latent-attention"><span class="nav-number">5.</span> <span class="nav-text"> MLA Multi Latent Attention</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8E%9F%E7%89%88"><span class="nav-number">5.1.</span> <span class="nav-text"> 原版</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9F%A9%E9%98%B5%E5%90%B8%E6%94%B6"><span class="nav-number">5.2.</span> <span class="nav-text"> 矩阵吸收</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#nsa-natural-sparse-attention"><span class="nav-number">6.</span> <span class="nav-text"> NSA Natural Sparse Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#dsa-deepseek-sparse-attention"><span class="nav-number">7.</span> <span class="nav-text"> DSA DeepSeek Sparse Attention</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#deepseek-v4-attention-sliding-window-attention-compressed-sparse-attention-heavily-compressed-attention"><span class="nav-number">8.</span> <span class="nav-text"> DeepSeek V4 Attention: Sliding Window Attention + Compressed Sparse Attention + Heavily Compressed Attention</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#swa-sliding-window-attention"><span class="nav-number">8.1.</span> <span class="nav-text"> SWA Sliding Window Attention</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#compressor"><span class="nav-number">8.2.</span> <span class="nav-text"> compressor</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#csa-compressed-sparse-attention"><span class="nav-number">8.3.</span> <span class="nav-text"> CSA Compressed Sparse Attention</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#heavily-compressed-attention"><span class="nav-number">8.4.</span> <span class="nav-text"> Heavily Compressed Attention</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#kimi-k3-kda-kimi-delta-attention-gated-mla"><span class="nav-number">9.</span> <span class="nav-text"> Kimi K3: KDA (Kimi Delta Attention) + Gated MLA</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#kda-kimi-delta-attention"><span class="nav-number">9.1.</span> <span class="nav-text"> KDA Kimi Delta Attention</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%90%E4%B8%AA%E6%A8%A1%E5%9D%97%E8%A7%A3%E9%87%8A"><span class="nav-number">9.1.1.</span> <span class="nav-text"> 逐个模块解释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E6%B5%81%E7%A8%8B%E8%A7%A3%E9%87%8A"><span class="nav-number">9.1.2.</span> <span class="nav-text"> 计算流程解释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E7%82%B9"><span class="nav-number">9.1.3.</span> <span class="nav-text"> 特点：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#gated-mla"><span class="nav-number">9.2.</span> <span class="nav-text"> Gated MLA</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#csa2-deepseek-v41-flash"><span class="nav-number">10.</span> <span class="nav-text"> CSA2 · DeepSeek V4.1 Flash</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA-token%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8-l2-%E8%A6%81%E7%AD%89%E5%9C%A8-l20-%E5%8D%B4%E8%83%BD%E7%9B%B4%E6%8E%A5%E5%86%99%E5%85%A5"><span class="nav-number">10.1.</span> <span class="nav-text"> 同一个 token，为什么在 L2 要等，在 L20 却能直接写入？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#l20-%E5%8F%AA%E9%80%89%E4%BA%86-0-%E5%92%8C-5l24-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%83%BD%E9%80%89%E5%88%B0-1-%E5%92%8C-4"><span class="nav-number">10.2.</span> <span class="nav-text"> L20 只选了 0 和 5，L24 为什么还能选到 1 和 4？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#l25-%E8%BF%9E%E8%A1%8C%E5%8F%B7%E9%83%BD%E6%B2%BF%E7%94%A8%E4%BA%86%E8%BE%93%E5%87%BA%E8%BF%98%E4%BC%9A%E5%8F%98%E5%90%97"><span class="nav-number">10.3.</span> <span class="nav-text"> L25 连行号都沿用了，输出还会变吗？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E9%95%BF%E5%88%B0-100-%E4%B8%87%E4%B8%AA-token%E5%93%AA%E4%B8%80%E6%AD%A5%E8%BF%98%E8%A6%81%E5%85%A8%E6%89%AB"><span class="nav-number">10.4.</span> <span class="nav-text"> 上下文长到 100 万个 token，哪一步还要全扫？</span></a></li></ol></li></ol></div>
       </div>
       <!--/noindex-->
 
       <div class="site-overview-wrap sidebar-panel">
         <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="caijizhuo"
+    <img class="site-author-image" itemprop="image" alt="zhao-yingzhuo"
       src="/images/portrait.jpg">
-  <p class="site-author-name" itemprop="name">caijizhuo</p>
+  <p class="site-author-name" itemprop="name">zhao-yingzhuo</p>
   <div class="site-description" itemprop="description">Looks delicious</div>
 </div>
 <div class="site-state-wrap motion-element">
@@ -610,7 +712,7 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
 </div>
   <div class="links-of-author motion-element">
       <span class="links-of-author-item">
-        <a href="https://github.com/caijizhuo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;caijizhuo" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+        <a href="https://github.com/zhao-yingzhuo" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zhao-yingzhuo" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
       <span class="links-of-author-item">
         <a href="mailto:zhao_yingzhuo@foxmail.com" title="E-Mail → mailto:zhao_yingzhuo@foxmail.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
@@ -646,19 +748,19 @@ prefill 阶段的输入序列长度就是提问的 prompt 长度，而decode阶�
   <span class="with-love">
     <i class="fa fa-user"></i>
   </span>
-  <span class="author" itemprop="copyrightHolder">caijizhuo</span>
+  <span class="author" itemprop="copyrightHolder">zhao-yingzhuo</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-area"></i>
     </span>
       <span class="post-meta-item-text">站点总字数：</span>
-    <span title="站点总字数">94k</span>
+    <span title="站点总字数">97k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
-    <span title="站点阅读时长">5:43</span>
+    <span title="站点阅读时长">5:53</span>
 </div><script src="https://unpkg.com/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
 
 <script>
